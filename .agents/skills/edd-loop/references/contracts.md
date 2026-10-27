@@ -10,7 +10,7 @@ This is the single detailed source for EDD records, implementation-worker briefs
 - The default round limit is three. A valid leading `max=N` invocation token explicitly overrides it. There is no silent limit change, model fallback, scope expansion, or criterion weakening.
 - Preserve repository instructions, user approvals, dirty-worktree work, and unrelated files. No commit is implied.
 - A client/model/permission preflight is required before the first edit and before every fresh verifier. Missing or mismatched preflight data is `BLOCKED`.
-- Canonical global skill roots are client-specific: Codex reads `~/.codex/skills/edd-loop/`; OpenCode reads `~/.config/opencode/skills/edd-loop/`. These paths are installed by bootstrap independently of Cursor.
+- Canonical personal skill root is shared: Codex and OpenCode read `~/.agents/skills/edd-loop/`. Selective installation is independent of Cursor. Resolve any configured installed root before preflight; no protocol or model substitution is implied.
 
 ## EDD record
 

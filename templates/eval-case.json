@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "case_id": "{{stable-id}}",
+  "skill": "{{canonical-skill-name}}",
+  "purpose": "{{one bounded behavior question}}",
+  "revision": "{{full Git hash or sha256:...}}",
+  "applicability": "{{general|project-bound: scope}}",
+  "setup": {
+    "client": "{{client and version, if known}}",
+    "tools": ["{{available tool or fixture}}"],
+    "constraints": ["{{relevant case boundary}}"]
+  },
+  "input": "{{sanitized task or fixture reference; no private transcript}}",
+  "expected_observations": ["{{observable result or constraint}}"],
+  "failure_conditions": ["{{specific unacceptable result}}"],
+  "max_runs": 1,
+  "limitations": ["{{known coverage gaps}}"]
+}

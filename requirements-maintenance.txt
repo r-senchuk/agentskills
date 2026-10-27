@@ -1,0 +1,2 @@
+# Local repository maintenance only; skill consumers do not need this dependency.
+PyYAML==6.0.3

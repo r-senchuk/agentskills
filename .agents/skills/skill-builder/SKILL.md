@@ -32,10 +32,10 @@ Do NOT use for general coding tasks. Use when the output is a `SKILL.md` file.
 
 ### Step 1 — Inventory Existing Skills
 
-Before creating or refactoring, list all existing skills to avoid duplication:
+Before creating or refactoring, inspect the canonical inventory to avoid duplication:
 
 ```bash
-ls .agents/skills/
+python3 scripts/skill_library.py list
 ```
 
 For each existing skill relevant to the domain, read its `SKILL.md`:
@@ -67,14 +67,14 @@ Load `./references/research-queries.md` for GitHub query templates.
 
 ### Step 3 — Design Structure
 
-Lay out the skill using this section order (required):
+Organize the body around the task. The default convention is this section order:
 1. When To Use
 2. Inputs To Collect First
 3. Procedure (numbered steps, each with its own `### Step N` subsection)
 4. Completion Checks
 5. References
 
-Choose reference files: if any section would push the body >500 lines, extract it to `./references/<topic>.md`. Reference files load only when invoked — put core procedure in the body.
+This is a recommended default, not a universal fixed-heading parser contract. A `standard` skill may use another clear structure. Split references when that improves selective loading; there is no arbitrary line-count cutoff.
 
 Load `./references/skill-structure.md` for the canonical frontmatter schema and body template.
 
@@ -82,7 +82,7 @@ Load `./references/skill-structure.md` for the canonical frontmatter schema and 
 
 **Creating new:**
 1. Create folder: `.agents/skills/<skill-name>/`
-2. Write `SKILL.md` with complete frontmatter + all required sections
+2. Write `SKILL.md` with valid frontmatter and a clear, task-appropriate body organization
 3. Create reference files under `./references/` if needed
 
 **Auditing existing:**
@@ -100,101 +100,26 @@ Load `./references/skill-structure.md` for the canonical frontmatter schema and 
 1. Apply all gap-report fixes
 2. Preserve all content that passes the checklist — do not delete working sections
 3. Update references if files were added or renamed
-4. Re-run the Step 5 validation script to confirm all checks pass after edits
+4. Re-run the repository check and review diagnostics after edits
 
 ### Step 5 — Validate
 
-Run structural validation:
+Run the repository's local structural and catalog checks:
 
 ```bash
-SKILL=".agents/skills/<skill-name>/SKILL.md"
-ROOT=$(git rev-parse --show-toplevel)
-SKILL_ABS="$ROOT/$SKILL"
-FOLDER=$(basename $(dirname "$SKILL_ABS"))
-NAME=$(grep -m1 "^name:" "$SKILL_ABS" | sed 's/name: *//')
-
-# 1. Name/folder match
-[ "$FOLDER" = "$NAME" ] && echo "✅ name match" || echo "❌ mismatch: folder=$FOLDER name=$NAME"
-
-# 2. Required portable frontmatter fields
-for F in name description; do
-  grep -q "^$F:" "$SKILL_ABS" && echo "✅ $F" || echo "❌ missing: $F"
-done
-
-# 3. Description has trigger phrase
-grep -m1 "^description:" "$SKILL_ABS" | grep -qi "use when\|when user\|use for"   && echo "✅ description has trigger phrase" || echo "❌ description missing trigger phrase"
-
-# 4. Required sections
-for S in "When To Use" "Inputs To Collect First" "Procedure" "Completion Checks" "References"; do
-  grep -q "^## $S" "$SKILL_ABS" && echo "✅ $S" || echo "❌ missing section: $S"
-done
-
-# 5. Troubleshooting content present
-grep -qi "troubleshoot\|common issue\|error\|fail" "$SKILL_ABS"   && echo "✅ troubleshooting/error content present" || echo "⚠  no troubleshooting content"
-
-# 6. Main instructions should remain compact enough for progressive loading
-LINES=$(wc -l < "$SKILL_ABS")
-[ "$LINES" -lt 500 ] && echo "✅ $LINES lines" || echo "❌ $LINES lines (keep under 500)"
+python3 scripts/skill_library.py check
 ```
 
-Load `./references/quality-checklist.md` for the full validation matrix including content checks.
-
-### Step 6 — Create Claude Code Companion Skill (if applicable)
-
-After the Copilot `SKILL.md` passes validation, decide whether a Claude Code companion is needed.
-
-**Create** `.claude/skills/<name>.md` if:
-- The skill is a workflow the user would explicitly invoke via `/name` in Claude Code CLI
-- The skill is a meta-workflow for managing this repo (skill-builder, agent-builder, validate, sync)
-
-**Skip** for domain implementation skills loaded automatically by subagents (e.g., `nextjs-ssg`, `mistral-function-calling`, `shell-script-audit`).
-
-If creating a companion:
-
-1. Create the file at `.claude/skills/<name>.md` — **no YAML frontmatter**
-2. Use this structure:
-
-```markdown
-# Skill Name
-
-One-line summary of what happens when invoked.
-
-## Steps
-
-1. Action step using Claude Code tool names (Read, Bash, Edit, Write, Agent)
-2. ...
-
-## Done when
-
-Verifiable success condition.
-```
-
-3. Rules:
-   - Imperative voice throughout ("Read...", "Run...", "Check...")
-   - Use Claude Code tool names — not Copilot aliases (`read`, `edit`, `execute`)
-   - Include commands and code inline — no deferred lookups
-   - ≤ 150 lines; extract detail to referenced files only when unavoidable
-   - State required inputs upfront; ask for any that are missing before starting
-
-4. Run the sync script to link the new file to `~/.claude/skills/`:
-   ```bash
-   ROOT="$(git rev-parse --show-toplevel)"
-   "$ROOT/scripts/setup-copilot-globals.sh" --dry-run
-   "$ROOT/scripts/setup-copilot-globals.sh" --force
-   ```
-
-5. Verify the link was created: `ls ~/.claude/skills/<name>.md`
-
-### Step 7 — Troubleshoot Common Issues
+### Step 6 — Troubleshoot Common Issues
 
 **Skill fails to load — "missing or malformed YAML frontmatter"**
 - Open the file and verify `---` appears on lines 1 and N with no leading spaces or BOM characters.
-- Check for non-standard sections before `## When To Use` (e.g., `## Purpose`, `## Context`) — remove them; these break parsers.
+- Do not remove a clear, task-appropriate heading solely because it differs from the default convention. The library reports heading style separately from actual parse or structure errors.
 - Run `python3 -c "import yaml; yaml.safe_load(open('SKILL.md').read().split('---')[1])"` to surface YAML parse errors.
 
 **Skill never auto-triggers**
 - The `description` field is too generic. Add domain-specific nouns and the exact phrase pattern users say.
-- Ask Claude: "When would you use the `<name>` skill?" — it quotes the description back. Edit based on what's missing.
+- Review the description against the intended user requests and boundaries; client-specific behavior requires a client-level check.
 
 **Skill triggers for unrelated queries (overtriggering)**
 - Add or strengthen the "Do NOT use for" clause in both `description` and `## When To Use`.
@@ -204,8 +129,8 @@ Verifiable success condition.
 - The reference file doesn't exist or is misnamed. Create it or fix the path.
 - Paths are relative to the `SKILL.md` file, not the repo root.
 
-**Step 5 validation script fails on `git rev-parse`**
-- You are not in a git repo. Either `cd` to the repo root or replace `$ROOT` with an absolute path for local testing.
+**The local check reports a malformed YAML frontmatter block**
+- Correct the YAML syntax and rerun `python3 scripts/skill_library.py check`.
 
 ## Completion Checks
 
@@ -214,16 +139,14 @@ Verifiable success condition.
 - [ ] `description` is non-empty, ≤ 1024 chars, and states what the skill does and when to use it
 - [ ] `description` includes a negative boundary when it helps prevent overlap
 - [ ] Any `argument-hint` lists concrete inputs
-- [ ] All 5 required sections present: When To Use, Inputs, Procedure, Completion Checks, References
-- [ ] `When To Use` contains at least one explicit `Do NOT use for` negative case
-- [ ] Each procedure step is expanded in its own `### Step N` subsection under `## Procedure`
-- [ ] SKILL.md body < 500 lines
+- [ ] The body uses a clear organization suited to the procedure; the five-section convention is followed where it fits
+- [ ] The trigger and boundary are clear in the description and body where useful
+- [ ] Procedure steps are actionable and consistently organized
 - [ ] All `./references/<file>` paths resolve to real files
 - [ ] No hardcoded personal paths, API keys, or user-specific values
 - [ ] Skills that duplicate existing model defaults have been removed or strengthened with specific workflow
 - [ ] Invocation fields are intentional; background skills are not disabled by setting both controls
-- [ ] Troubleshooting or error-handling content is present (inline guards, common issues step, or completion check)
-- [ ] Claude Code companion decision made: `.claude/skills/<name>.md` created if user-invokable via CLI, skipped if subagent-only
+- [ ] Relevant failure handling or limitations are documented when the procedure needs them
 
 ## References
 

@@ -26,19 +26,23 @@ disable-model-invocation: true         # Optional. Use only for an explicit-only
 - Max 1024 chars — stay concise enough to be useful among all available skills
 - No vague words: "helpful", "useful", "general", "various"
 
-## Section Order (Required)
+## Recommended Body Convention
 
-1. `## When To Use` — trigger conditions, what this skill is NOT for
-2. `## Inputs To Collect First` — numbered list of required context
-3. `## Procedure` — numbered top-level steps; each step has its own `### Step N — Title` subsection
-4. `## Completion Checks` — bullet checklist with `- [ ]` items
-5. `## References` — relative links to `./references/*.md` files
+The following order is a useful default, not a universal parser requirement:
+
+1. `## When To Use` — trigger conditions and boundaries
+2. `## Inputs To Collect First` — context to gather before beginning
+3. `## Procedure` — an actionable sequence, often with `### Step N — Title` subsections
+4. `## Completion Checks` — verifiable `- [ ]` items when a checklist fits
+5. `## References` — relative links to supporting files
+
+A `standard` skill may use another clear body organization suited to its task. Do not remove useful headings solely to satisfy this convention.
 
 ## Folder Layout
 
 ```
 .agents/skills/<skill-name>/
-├── SKILL.md                    # Required. Keep activated instructions under 500 lines.
+├── SKILL.md                    # Required. Keep the primary procedure focused.
 ├── references/
 │   ├── topic-a.md              # Loaded only when referenced
 │   └── topic-b.md
@@ -55,7 +59,7 @@ scripts are allowed when they are necessary and referenced by the instructions.
 - **References**: Lookup tables, templates, advanced detail — load only when the step needs them.
 - **Scripts**: Runnable code — reference with relative path in fenced block.
 
-Rule of thumb: if a section is >80 lines, extract to a reference file.
+Use references when separating detail makes the main procedure easier to follow or load selectively. There is no fixed line-count threshold.
 
 ## Common Frontmatter Mistakes
 

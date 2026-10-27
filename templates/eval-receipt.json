@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "receipt_id": "{{stable-id}}",
+  "case_id": "{{eval-case-id}}",
+  "skill": "{{canonical-skill-name}}",
+  "revision": "{{full Git hash or sha256:...}}",
+  "date": "{{YYYY-MM-DD}}",
+  "status": "{{passed|failed|unverified|skipped|error}}",
+  "environment": {
+    "client": "{{name and version or unknown}}",
+    "platform": "{{platform or unknown}}"
+  },
+  "observations": ["{{what occurred}}"],
+  "baseline_comparison": null,
+  "limitations": ["{{what was not covered}}"],
+  "evidence_reference": "{{sanitized path or reference}}",
+  "private_record_location": null
+}

@@ -31,9 +31,9 @@ Before acting, classify the request:
 
 ## Skill Routing
 
-**Skill loading (two tiers — see CLAUDE.md Token Efficiency):**
-- Trivial tasks: skip skill load, act directly.
-- Non-trivial: check `.claude/skills/<name>.md` (quick ref) first; load full `.agents/skills/<name>/SKILL.md` only for a complete procedure. Load lazily — `grep -n "^##\|^###" <path>` to locate the step, then read with offset+limit.
+**Skill loading:**
+- Trivial tasks: skip skill loading when the task is a bounded lookup.
+- Non-trivial tasks: load the relevant `.agents/skills/<name>/SKILL.md` and follow its procedure.
 
 | Task Type | Skill to Load |
 |---|---|

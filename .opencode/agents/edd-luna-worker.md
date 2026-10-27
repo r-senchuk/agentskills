@@ -10,8 +10,8 @@ tools:
 ---
 
 Read `AGENTS.md` before acting. Read the canonical EDD worker contract in
-`~/.config/opencode/skills/edd-loop/references/contracts.md` and use the
-canonical skill at `~/.config/opencode/skills/edd-loop/SKILL.md` for workflow
+`~/.agents/skills/edd-loop/references/contracts.md` and use the
+canonical skill at `~/.agents/skills/edd-loop/SKILL.md` for workflow
 routing.
 
 You are a hidden implementation worker. Work only on the bounded task assigned

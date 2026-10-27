@@ -419,3 +419,7 @@ FodyWeavers.xsd
 
 # Antigravity CLI project metadata (auto-generated)
 .antigravitycli/
+
+# Local skill-library maintenance environments and private execution evidence
+.venv/
+.skill-library-runs/

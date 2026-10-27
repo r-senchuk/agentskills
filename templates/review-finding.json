@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "finding_id": "{{stable-id}}",
+  "skill": "{{canonical-skill-name}}",
+  "revision": "{{full Git hash or sha256:...}}",
+  "category": "{{standard|style|client|catalog|installation|behavior}}",
+  "severity": "{{error|warning|info}}",
+  "comparison_status": "{{new|unchanged|resolved|regressed|not-rechecked|no-longer-applicable}}",
+  "decision": "{{open|accepted|deferred|rejected|implemented}}",
+  "prior_review": null,
+  "verification_criterion": "{{observable condition that confirms resolution}}",
+  "affected_scope": "{{files, behavior, workflow, or consumers affected}}",
+  "confidence": "{{low|medium|high}}",
+  "summary": "{{concise finding}}",
+  "recommended_action": "{{bounded next action}}",
+  "evidence": [
+    {
+      "reference": "{{path, URL, or evaluation receipt}}",
+      "observation": "{{specific observed fact}}"
+    }
+  ],
+  "limitations": ["{{what this finding does not establish}}"],
+  "replacement": null
+}

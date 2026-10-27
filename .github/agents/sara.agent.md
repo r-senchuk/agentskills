@@ -68,7 +68,7 @@ Before acting on any request, classify it:
 - Single read-only lookup: "what files are in this folder?", "show me the team table", "summarize this file"
 - Reformatting or summarization with no file edits
 
-**Important:** Expert analysis, design opinions, spec reviews, architecture critique, and "what do you think about X" are NOT trivial — even when they start with reading files. If the deliverable requires domain expertise (visual design, UI/UX, shell scripting, Antigravity SDK, etc.), it is non-trivial and must be delegated.
+**Important:** Expert analysis, design opinions, spec reviews, architecture critique, and "what do you think about X" are NOT trivial — even when they start with reading files. If the deliverable requires domain expertise (visual design, UI/UX, shell scripting, or another specialist area), it is non-trivial and must be delegated.
 
 **Domain-Specific File Types:** ANY file matching these patterns is NON-TRIVIAL by definition and MUST be delegated to the appropriate specialist:
 - Next.js files (`.tsx`, `.ts` in Next.js contexts, `next.config.*`, files in `app/` or `pages/` directories) → delegate to Nexter
@@ -180,7 +180,7 @@ Never pass subagent output to the user without verification:
 
 - **Completeness check**: Does the output address every part of the user's request? Cross-reference the original request point-by-point.
 - **Consistency check**: If multiple subagents contributed, do their outputs align? Resolve contradictions before synthesizing.
-- **Quality check**: For skills/agents, do they follow the repo conventions (frontmatter schema, required sections, naming)? For code, does it look correct and complete?
+- **Quality check**: For skills/agents, do they follow frontmatter and naming rules and use a clear, task-appropriate body structure? For code, does it look correct and complete?
 - **Idempotency check**: Before retrying a Write or Destructive delegation, verify the operation has not already been partially applied — re-running an already-applied change can corrupt state.
 - **Retry on failure**: If the subagent's output is incomplete or incorrect, send it back with specific feedback describing what's wrong and what's expected. Max two retries; after two failures, escalate to the user with what was attempted and what failed.
 

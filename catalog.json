@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "skills": {
+    "agent-builder": {
+      "applicability": {
+        "scope": "general",
+        "notes": "Designs agent briefings across supported client formats; adapt generated outputs to the target client."
+      },
+      "required_peers": [],
+      "optional_companions": ["skill-builder"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "agent-testing": {
+      "applicability": {
+        "scope": "general",
+        "notes": "For testing AI agents, tool use, and multi-agent workflows; select methods appropriate to the application."
+      },
+      "required_peers": [],
+      "optional_companions": ["harness-engineering"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "before-after-slider": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Accessible before/after image comparisons for static Next.js pages."
+      },
+      "required_peers": [],
+      "optional_companions": ["mobile-first-layout"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "context-engineering": {
+      "applicability": {
+        "scope": "general",
+        "notes": "Designs context assembly for LLM applications and agents across frameworks."
+      },
+      "required_peers": [],
+      "optional_companions": ["harness-engineering"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "cro-home-services": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Conversion-focused UX for home-services and renovation websites."
+      },
+      "required_peers": [],
+      "optional_companions": ["photo-upload-form-ux", "trust-signal-components"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "edd-loop": {
+      "applicability": {
+        "scope": "general",
+        "notes": "Evidence-driven development workflow for repository changes with bounded worker and verifier contracts."
+      },
+      "required_peers": [],
+      "optional_companions": [],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "floating-sticky-ui": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Sticky and floating UI patterns for Tailwind CSS v4 Next.js sites."
+      },
+      "required_peers": [],
+      "optional_companions": ["mobile-first-layout"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "harness-engineering": {
+      "applicability": {
+        "scope": "general",
+        "notes": "Operational wrappers and guardrails for tool-using agent and LLM workflows."
+      },
+      "required_peers": [],
+      "optional_companions": ["agent-testing", "context-engineering"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "imagery-art-direction": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Photography and visual assets for renovation websites using static Next.js export."
+      },
+      "required_peers": [],
+      "optional_companions": ["nextjs-ssg"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "macos-homebrew-troubleshoot": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Applies to macOS systems using Homebrew; diagnosis depends on local machine state."
+      },
+      "required_peers": [],
+      "optional_companions": ["zsh-config-expert"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "mobile-first-layout": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Responsive layouts for Tailwind CSS v4 Next.js sites."
+      },
+      "required_peers": [],
+      "optional_companions": ["tailwind-v4-theming"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "nextjs-intl": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Specific to next-intl v4 with Next.js 16 App Router, especially static export."
+      },
+      "required_peers": [],
+      "optional_companions": ["nextjs-ssg"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "nextjs-ssg": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Specific to Next.js 16 App Router projects using static export."
+      },
+      "required_peers": [],
+      "optional_companions": ["nextjs-intl", "nextjs-tailwind-seo"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "nextjs-tailwind-seo": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Specific to Next.js 16 App Router and Tailwind CSS 4.3 projects."
+      },
+      "required_peers": [],
+      "optional_companions": ["nextjs-ssg", "tailwind-v4-theming"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "photo-upload-form-ux": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Quote-request funnels for home-services websites; excludes backend form processing and CRM integration."
+      },
+      "required_peers": [],
+      "optional_companions": ["cro-home-services", "trust-signal-components"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "sara": {
+      "applicability": {
+        "scope": "general",
+        "notes": "Routes repository tasks to available specialist agents and reviews their work."
+      },
+      "required_peers": [],
+      "optional_companions": ["agent-builder"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "shell-script-audit": {
+      "applicability": {
+        "scope": "general",
+        "notes": "Audits and hardens Bash and Zsh scripts; not for authoring scripts from scratch."
+      },
+      "required_peers": [],
+      "optional_companions": ["zsh-config-expert"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "skill-builder": {
+      "applicability": {
+        "scope": "general",
+        "notes": "Researches, creates, audits, and refactors Agent Skills."
+      },
+      "required_peers": [],
+      "optional_companions": ["agent-builder"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "tailwind-v4-theming": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Specific to Tailwind CSS v4 theme tokens and utility layers."
+      },
+      "required_peers": [],
+      "optional_companions": ["nextjs-tailwind-seo", "mobile-first-layout"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "trust-signal-components": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Trust UI components for home-services and renovation websites."
+      },
+      "required_peers": [],
+      "optional_companions": ["cro-home-services", "photo-upload-form-ux"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "typescript-7": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Applies to Node.js, React, or Next.js projects adopting TypeScript 7.0."
+      },
+      "required_peers": [],
+      "optional_companions": [],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "visual-design-audit": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Audits renovation website pages against brand direction, accessibility, and conversion patterns."
+      },
+      "required_peers": [],
+      "optional_companions": ["cro-home-services", "trust-signal-components"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "zsh-config-expert": {
+      "applicability": {
+        "scope": "project-bound",
+        "notes": "Specific to configuring and troubleshooting the Zsh shell."
+      },
+      "required_peers": [],
+      "optional_companions": ["macos-homebrew-troubleshoot", "shell-script-audit"],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    }
+  }
+}

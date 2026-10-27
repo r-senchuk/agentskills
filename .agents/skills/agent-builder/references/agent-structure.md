@@ -4,13 +4,13 @@
 
 ```yaml
 ---
-name: agent-name                  # Optional. Keep it aligned with the filename when present.
+name: agent-name                  # Keep aligned with the canonical filename.
 description: "Use when..."        # Required. Keyword-rich. Primary discovery surface.
 tools: [read, edit, search]       # Optional (omit = defaults). See tool aliases below.
 user-invocable: false             # false = subagent only; true = appears in agent picker
 disable-model-invocation: false   # true = user-selected only; omit for normal subagent routing
 argument-hint: "Task, context"    # Optional. Shown as input prompt for slash invocation.
-model: "Claude Sonnet 4"          # Optional. Use for model-specific routing.
+model: "model-id"                 # Optional and client-specific; omit when portability matters.
 agents: [agent1, agent2]          # Optional. Restrict which subagents this agent can invoke.
 handoffs: [agent-name]            # Optional. Define transitions to other agents.
 ---
@@ -104,10 +104,10 @@ Follow these rules strictly. Every tool you add broadens the attack surface — 
 
 **Swiss-army smell**: If the list includes `execute`, `web`, AND `agent` at the same time, the agent is likely doing too many things — split the responsibilities.
 
-Validation check (works with inline or YAML-list tool declarations):
+Use the repository CLI for metadata, references, and catalog checks. Do not extract frontmatter values with shell text matching:
+
 ```bash
-TOOL_COUNT=$(sed -n '/^tools:/,/^---$/p' "$AGENT" | grep -oE '\b(read|edit|search|execute|web|agent)\b' | wc -l | tr -d ' ')
-[ "$TOOL_COUNT" -lt 6 ] && echo "✅ tools=$TOOL_COUNT (focused)" || echo "⚠️  tools=$TOOL_COUNT — verify each is essential"
+python3 scripts/skill_library.py check
 ```
 
 ## Common Anti-Patterns

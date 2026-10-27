@@ -1,0 +1,26 @@
+---
+name: "{{skill-name}}"
+description: "Use when {{clear trigger}}. Do NOT use for {{clear boundary}}."
+---
+
+## When To Use
+
+State concrete triggers and at least one clear boundary.
+
+## Inputs To Collect First
+
+1. Collect the context needed to choose and complete the procedure.
+
+## Procedure
+
+### Step 1 — Establish scope
+
+Describe the first actionable step.
+
+## Completion Checks
+
+- [ ] Confirm each verifiable completion condition.
+
+## References
+
+Add relative links to supporting files when they exist and are useful.
