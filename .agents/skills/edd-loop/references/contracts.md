@@ -1,118 +1,126 @@
-# EDD Loop Contracts
+# EDD loop contracts
 
-This is the single detailed source for EDD records, implementation-worker briefs, verifier briefs and outputs, and convergence classification. `SKILL.md` defines the workflow; do not copy these templates into it.
+Use this record for the current task, not as a requirement to build a tracking system. Keep detailed evidence in the project's established location; private payloads and raw transcripts stay out of public skill packages.
 
-## Terms and invariants
+## Contents
 
-- **EDD** means Evaluation-Driven Definition: a pre-edit, evidence-oriented record of what must be true, how it will be checked, and what is outside scope.
-- **Required** criteria are release gates. **Advisory** criteria improve confidence but cannot turn a passing required gate into a failure without an explicit user decision.
-- A **round** is one bounded implementation attempt followed by its deterministic gate and, only when that gate passes, a fresh Sol verification.
-- The default round limit is three. A valid leading `max=N` invocation token explicitly overrides it. There is no silent limit change, model fallback, scope expansion, or criterion weakening.
-- Preserve repository instructions, user approvals, dirty-worktree work, and unrelated files. No commit is implied.
-- A client/model/permission preflight is required before the first edit and before every fresh verifier. Missing or mismatched preflight data is `BLOCKED`.
-- Canonical personal skill root is shared: Codex and OpenCode read `~/.agents/skills/edd-loop/`. Selective installation is independent of Cursor. Resolve any configured installed root before preflight; no protocol or model substitution is implied.
+- [Invocation and budget](#invocation-and-budget)
+- [EDD and stage record](#edd-and-stage-record)
+- [Criteria, authority and amendments](#criteria-authority-and-amendments)
+- [Worker and verifier briefs](#worker-and-verifier-briefs)
+- [Evidence and deterministic gate](#evidence-and-deterministic-gate)
+- [Verdicts and resumption](#verdicts-and-resumption)
 
-## EDD record
+## Invocation and budget
 
-Create this record before any implementation edit. Keep it concise but complete.
+Accept `max=N` only as the first whitespace-delimited token after `$edd-loop` or supported `/edd-loop`. N must be a base-10 positive integer; an invalid leading token is `BLOCKED`, not guessed or clamped. Remove only that token when normalizing the task. A later phrase such as `set max=5 in config` is task content. Resolve optional `plan`, `implement` or `resume` next; otherwise use the user's/client's explicit mode, defaulting to implementation. Do not mistake a mention of the skill as an editing target for an execution request.
+
+Default to three rounds. A round comprises implementation, its deterministic gate and, only on gate success, a fresh verifier. A failed deterministic gate consumes its round. Plan-only preflight and unavailable worker dispatch consume no implementation round; record infrastructure attempts separately. If a requested limit exceeds the available validation budget, stop for a decision rather than silently changing it.
+
+A single task has one limit; a staged program records a separate bounded limit per implementation stage and an overall validation budget before dispatch. `max=N` supplies each stage's limit unless an explicit existing EDD states otherwise; do not invent stages to multiply retries. On resume preserve actual rounds consumed. An explicit new limit needs a recorded amendment; a repeated invocation does not reset an existing stage's budget.
+
+Plan Mode is read-only: return the proposed EDD/assignments in the response without writing project artifacts, dispatching workers or running acceptance verification. Reading instructions/status to plan is allowed. An implementation run saves the EDD before its first edit, in the existing project convention or a scoped task record. A missing required input blocks its dependent stage, not unrelated authorized work.
+
+## EDD and stage record
 
 ```text
-EDD
-Task: <normalized, implementation-oriented task>
-Mode: <Implement | Plan>
-Scope: <allowed paths and explicitly excluded paths>
+EDD: <task/stage ID, revision and evidence location>
+Task: <one sentence preserving requested outcome, scope and authority>
+Phase: <plan | implement | resume; acceptance scope e.g. local implementation>
+Baseline: <repository, HEAD/base ancestry if relevant, dirty/staged/untracked scope>
+Inputs: <instruction paths, prior accepted outputs, hashes and limitations>
+Environment: <runtime/lock, tools, intended build/CI mode and observed differences>
+Authority: <allowed local writes/external actions; explicit exclusions and approvals>
 Required criteria:
-  R1: <observable outcome>
-  R2: <observable outcome>
+  R1: <observable outcome, scope/phase, owner, check/pass condition, evidence target>
 Advisory criteria:
-  A1: <useful but non-gating outcome>
-Deterministic gate:
-  - command: <exact command>
-    pass: <exit/output condition>
-  - command: <exact command>
-    pass: <exit/output condition>
-Risk and boundaries:
-  - allowed effects: <writes, tools, network, or external systems authorized>
-  - forbidden effects: <out-of-scope paths/actions>
-  - approvals required: <approval or user decision>
-Evidence targets:
-  - <path, diff hunk, test result, or command output needed to establish a criterion>
-Round limit: <resolved positive integer; default 3 or explicit max=N>
-Verifier: <fresh edd_verifier / edd-sol-verifier, read-only, no delegation>
-Preflight: <client, canonical skill root, exact model/reasoning, effective permissions, and pass/fail result>
+  A1: <useful observation, non-gating; unknowns allowed>
+Later dependencies: <phase/owner, missing evidence/action; not a current-phase veto>
+Deterministic gate: <exact commands, environment, exit/output pass conditions>
+Assignments: <stage ID, dependencies, expertise, exact owned paths, input references>
+Dispatch: <per role exact model/reasoning, source of selection, effective permissions>
+Input delivery: <source/base + overlay or artifact hashes, how worker receives them>
+Budget: <resolved round limit, consumed rounds and total validation constraints>
+Verifier: <fresh read-only role and exact selected model/reasoning>
+Amendments: <revision, prior rule, explicit decision/authority, effect on evidence>
+Current state: <phase/candidate, verification verdict if run, next action and owner>
 ```
 
-An EDD is not complete until every required criterion has a check and evidence target, commands have unambiguous pass conditions, and risk/boundary decisions are explicit. If a command is unavailable or a required criterion is untestable, stop before editing and classify the work as blocked for user escalation.
+For a small task combine fields in a compact record; do not generate empty registers. Each required criterion needs a check and evidence target. Label human/manual checks explicitly instead of forcing every criterion into a shell command. If a required check cannot run, stop that phase before implementation unless it belongs to a documented later stage. Never promise its completion from emulation or source inspection.
 
-## Round-limit override
+## Criteria, authority and amendments
 
-Resolve the round limit before normalizing the task or editing:
+Required means required **for the named acceptance scope**, not universally a release gate. Advisory means non-gating. Keep these dimensions separate:
 
-- Accept `max=N` only as the first whitespace-delimited token after `$edd-loop` or `/edd-loop`.
-- `N` must be a base-10 positive integer. Store its value in the EDD and remove only that token from the normalized task.
-- With no leading override, use three rounds.
-- An invalid leading `max=` token is `BLOCKED` pending a corrected invocation; never guess, clamp, or silently use the default.
-- If the requested limit exceeds the available validation budget, stop as `BLOCKED` and ask the user to lower it or authorize the additional cost; never clamp it silently.
-- The override changes only the number of implementation rounds. It does not expand scope, permissions, context, model fallback, or external-effect authority.
+| Dimension | Example distinction |
+| --- | --- |
+| Execution | not started / running / completed / blocked |
+| Check result | PASS / FAIL / NOT RUN / UNKNOWN |
+| Acceptance | local candidate accepted / release held / final acceptance pending |
+| Authorization | local edits authorized / deployment separately authorized |
+| Exposure/outcome | deployed / message attempted / received / business outcome observed |
 
-Examples: `$edd-loop max=5 <task>` and `/edd-loop max=5 <task>` resolve to five rounds. A later phrase such as `set max=5 in config` remains part of the task and does not change the loop limit.
+A missing metric is not zero, an indexing request is not indexing, and a file read is not comprehension. Design boards, headless tests, native browser zoom and real-device tests establish different claims.
 
-## Normalized task
+Fix criteria before work. Add a discovered safety requirement only with its applicable source/authority; otherwise propose it as advisory. Do not turn missing research, human studies or provider reports into new release vetoes by default. Conversely, an unmet recorded required criterion remains unmet.
 
-Normalize the user request into one sentence that preserves intent, scope, authority, and deliverable. Include paths and constraints by reference, not copied file contents. Remove conversational filler and do not add acceptance criteria that the user did not authorize.
+Change scope, acceptance criteria or a selected model through an explicit recorded amendment: original rule; reason/evidence; user decision or existing delegated authority; revised scope; affected receipts/checks. Never let a worker edit its own success criteria to pass. No silent fallback or weakened oracle. A generic “go”, “resume” or “deploy” does not waive a recorded device/acceptance gate. If deployment and final acceptance were separated in the approved EDD, apply those distinct rules; otherwise obtain an explicit decision before crossing a blocked gate. Authorization is not a test result.
 
-## Implementation-worker brief
+An authorized external action follows the project's release/messaging contract, not a universal procedure invented here. Reconcile source/base/protected changes before commit, intended production build configuration before validation, and actual saved state after writes. Do not install dependencies globally, expand permissions, alter accounts or submit indexes as incidental preparation.
 
-Each brief must be no more than 400 tokens and must contain only the information needed for the assigned bounded work. Pass paths, not content; the worker reads files itself.
+## Worker and verifier briefs
+
+Keep briefs at or below 400 tokens. Reference paths rather than pasting large inputs; if workers cannot access paths, provide a supported bounded immutable input packet and record delivery limits. Context size is a budget, not a completeness metric. For every role preflight client, resolved source/installed skill path, exact requested model/reasoning, available read/edit tools, effective permissions and actual input accessibility. Record only reported worker identity/usage; do not infer actual model calls from spawn count.
 
 ```text
-Role: edd-luna-worker (bounded implementation owner)
-Task: <normalized task and assigned criterion(s)>
-Read first: <repository instruction paths and EDD path/record location>
-Allowed paths: <exact writable paths>
-Checks: <commands relevant to this assignment>
-Constraints: preserve dirty work, no commit, no delegation, report changed paths and evidence only
-Done: <observable criterion and expected handoff>
+Role: <expertise and stage ID; implementation owner>
+Task: <assigned outcome/criterion IDs>
+Read: <instructions, EDD and exact relevant input paths/revisions>
+Own: <exclusive write paths; excluded/shared resources>
+Checks: <relevant commands and expected outcome>
+Constraints: no delegation; external effects only as expressly authorized in EDD
+Preservation: You share this codebase with other contributors. Preserve their changes.
+Edit only your assigned files and adapt to existing work. Do not revert unrelated changes.
+Handoff: changed paths, raw evidence references, limitations and next dependent action
 ```
 
-On Codex, use at most two independent built-in workers with `gpt-5.6-luna`, high reasoning, minimal/fresh context. On OpenCode, use the installed `edd-luna-worker`. Do not include a prior worker's conclusions in another worker's brief.
+Parallelize independent work only. On Codex, at most two implementation workers concurrently (or lower host capacity); keep small dependent work with the coordinator. Serialize builders/output directories, signed-in browsers and release writers. A worker cannot review its own output as independent acceptance. If work requires unavailable skills/tools, stop the dependent assignment without silently changing its client/model.
 
-Before dispatch, the caller records the preflight fields above. Implementation
-workers may edit only the explicitly allowed paths and must have the requested
-edit/write permission; they never receive verifier conclusions or unrelated
-repository content.
-
-## Verifier brief
-
-Start a fresh verifier each round. Keep the brief at or below 400 tokens and pass only normalized task, EDD, paths, diff, and deterministic command/evidence results. Never pass worker conclusions, confidence claims, or hidden chain-of-thought.
+After the required deterministic gate passes, invoke a fresh read-only verifier with no inherited implementation conversation:
 
 ```text
-Role: edd_verifier (read-only)
-Task: <normalized task>
-EDD: <complete EDD record or path to it>
-Inspect: <changed paths and diff>
-Evidence: <deterministic commands, exit statuses, and relevant output paths>
-Preflight: <client, canonical skill root, exact model/reasoning, effective permissions, and pass/fail result>
-Rules: read-only; no delegation; assess required criteria first; advisory findings are non-gating
-Output: exactly one verdict token, then explicit criterion-to-evidence findings and gaps
+Role: <fresh independent verifier; selected model/reasoning>
+Task/EDD: <normalized task; EDD revision and authorized amendment paths>
+Inspect: <exact candidate hashes, changed paths, diff and relevant baseline inputs>
+Evidence: <raw commands/results/artifacts with dates/configuration and limitations>
+Preflight: <client, resolved skill path, model/reasoning, effective read-only permissions>
+Rules: no writes, shell/command execution or delegation; inspect raw artifacts;
+required criteria first, advisory findings separate; no implementation conclusions supplied
+Output: one verdict followed by criterion-to-evidence findings and exact gaps
 ```
 
-Codex uses a fresh `edd_verifier` with exactly `gpt-5.6-sol` at high reasoning;
-no fallback or substitution is permitted. OpenCode uses the installed
-`edd-sol-verifier` agent with its pinned Sol model. The verifier must not
-modify files, run bash, run mutating commands, or delegate.
+The coordinator runs checks the verifier cannot execute. Require filesystem read-only permissions for the verifier and record their enforcement separately from instruction-based shell/delegation prohibitions. If the host cannot enforce the required filesystem restrictions, or the project requires stronger tool-level denials than available, stop verifier dispatch and report the missing capability. Never claim that an instruction removes a tool. A reviewer may request a check without executing it. Give the implementation owner actionable failed checks for repair; the next fresh verifier receives raw evidence and EDD amendments, not the previous verdict or worker self-assessment. Raw failure records are permitted; conclusions are not substitutes for artifacts.
 
-## Progressive context
+## Evidence and deterministic gate
 
-Keep context minimal and add it only as needed: first pass the normalized task,
-scope, EDD, and paths; then let the worker or verifier read the named files;
-finally pass the current diff and deterministic evidence. Never paste whole
-repositories, duplicate contract text, or pass worker conclusions to a fresh
-verifier.
+Smoke-check a representative case before a broad run, without reducing the agreed coverage. For each required command retain command/runtime/config, exit status, candidate identity and evidence reference. A pass on another build configuration cannot clear the intended artifact. Source manifests must state coverage; selected files are not a whole-repository proof.
 
-## Verifier output
+Classify a failure before repair:
 
-The first non-empty line must be exactly one of these tokens, with no decoration:
+| Kind | Treatment |
+| --- | --- |
+| Product defect | Repair within owned scope, preserve negative tests and run affected checks. |
+| Harness/oracle defect | Preserve failed original; verify expected behavior against independent contract/source and actual responses; correct narrowly, including a negative case when meaningful. |
+| Infrastructure/access | Keep code/model outcome separate; stop dependent work or use an expressly authorized alternative with separate attribution. |
+| Unavailable evidence | NOT RUN or UNKNOWN, never PASS/zero; block only criteria required for this phase. |
+
+A failing required deterministic gate skips the verifier for that round. For semantic/manual required criteria, obtain the specified evidence and let the verifier assess it after deterministic success. Run one stable broad check when required; after repairs rerun affected commands plus anything whose assumptions were invalidated. If an original whole command failed and only affected parts were rerun, report combined evidence, not whole-command success.
+
+Freeze source, build mode and artifact identity at acceptance. A rebuilt CI export or changed configuration invalidates affected receipts: compare it, explain differences, test affected behavior and obtain fresh scoped verification. Preserve original rejected output before corrections or fallback. Collect no credentials, passenger data, private messages or raw reasoning in the evidence packet. Keep public citations source-to-claim traceable; inaccessible sources are unverified, not automatically false.
+
+## Verdicts and resumption
+
+The first non-empty verifier line is exactly one token:
 
 ```text
 VERIFIED
@@ -120,33 +128,8 @@ INCOMPLETE
 BLOCKED
 ```
 
-After that line, provide a compact evidence table or bullets mapping every required criterion to evidence, list advisory findings separately, name missing/failed checks, and state the next safe action. `VERIFIED` requires every required criterion and deterministic gate to pass. `INCOMPLETE` means safe, bounded repair remains. `BLOCKED` means a required authority, input, command, safe boundary, or repair path is unavailable. Do not invent a fourth verdict or silently translate a worker's opinion into a verdict.
+Then map every required criterion to evidence, label advisory findings separately and name the next safe action. `VERIFIED` requires all required criteria/checks for the named candidate/phase to pass. It does not imply release, publication, human usability or outcome success. `INCOMPLETE` permits a safe bounded repair with rounds remaining. `BLOCKED` means required authority/input/check/permission or a safe repair path is unavailable, or the round limit is exhausted. At the final configured round unresolved work is `BLOCKED`; no fourth verdict is introduced for unknowns.
 
-## Deterministic gate and round protocol
+Planning stops with a plan, not a verification verdict. Once implementation begins, the loop reports one of these three verdicts, scoped to its stage. A program may contain verified stages and blocked dependent stages without claiming overall completion. Resume from the single current status record, recheck only mutable state needed for the next action, preserve consumed budgets, and leave historical observations tied to their dates/candidates.
 
-For each round:
-
-1. Capture the pre-round status and the implementation paths.
-2. Re-run the client/model/permission preflight and apply only bounded edits.
-3. Run every required deterministic command and record exit status plus evidence path/output.
-4. If any required deterministic check fails, do not start Sol. Classify as `INCOMPLETE` when a safe repair remains; classify as `BLOCKED` when the failure exposes an unavailable prerequisite or unsafe boundary.
-5. If all required deterministic checks pass, invoke a fresh Sol verifier with the verifier brief.
-6. For `INCOMPLETE`, repair only identified gaps, preferably reusing the implementation owner for narrow repairs, then begin the next round. For `VERIFIED`, stop. For `BLOCKED`, stop and escalate.
-
-At the end of the EDD's resolved round limit, any non-`VERIFIED` state becomes `BLOCKED`, even if another repair seems possible. The escalation must name each remaining gap, the evidence showing it, the missing authority/input, and a proposed next action (for example, user decision, new command, expanded approved scope, or human review). Never silently increase the round limit.
-
-## Convergence classification
-
-Use this classification consistently:
-
-| State | Meaning | Required action |
-| --- | --- | --- |
-| `VERIFIED` | All required criteria and deterministic checks pass; no blocking boundary remains. | Report evidence and hand off. |
-| `INCOMPLETE` | One or more required criteria fail, but the EDD, authority, commands, and safe repair path remain available and the round limit is not exhausted. | Repair within scope and run the next round. |
-| `BLOCKED` | Required authority, input, command, safe boundary, or repair path is unavailable; or the configured rounds have ended without `VERIFIED`. | Stop, report explicit gaps, and propose escalation. |
-
-Advisory criteria may be reported as gaps without changing `VERIFIED` unless the EDD explicitly promotes them to required criteria through an authorized user decision. A deterministic failure always prevents Sol for that round.
-
-## Final evidence packet
-
-The handoff/report must include: normalized task; resolved round limit; EDD criteria status; exact changed paths; relevant diff summary; deterministic commands with statuses; verifier verdict and criterion evidence; rounds used; skipped checks and reasons; explicit gaps/escalation if not `VERIFIED`; and confirmation that no unrequested commit or unrelated change was made.
+Final handoff: exact changed paths/diff; EDD revision and criteria results; command/evidence identities and any original failures; rounds/budget used; verifier verdict/scope; actual authorization/publication/outcomes; unknowns, next action/owner; cleanup and reasons for retained worktrees/artifacts. Report requested model settings separately from actual reported identity, and unavailable token/cost fields as unavailable. Do not create a new evaluation framework to produce these records.

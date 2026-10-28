@@ -111,9 +111,28 @@ class InstallerAdversarialTests(unittest.TestCase):
 
 
 class EddPolicyFixtureTests(unittest.TestCase):
+    def test_edd_explicit_activation_and_readonly_adapter_metadata(self) -> None:
+        import tomllib
+        import yaml
+
+        skill = REPO / ".agents/skills/edd-loop"
+        policy = yaml.safe_load((skill / "agents/openai.yaml").read_text())
+        self.assertIs(policy["policy"]["allow_implicit_invocation"], False)
+        codex = tomllib.loads((REPO / ".codex/agents/edd_verifier.toml").read_text())
+        self.assertEqual(codex["sandbox_mode"], "read-only")
+        opencode_path = REPO / ".opencode/agents/edd-sol-verifier.md"
+        opencode = yaml.safe_load(opencode_path.read_text().split("---", 2)[1])
+        for tool in ("bash", "edit", "task"):
+            with self.subTest(tool=tool):
+                self.assertIs(opencode["tools"][tool], False)
+        self.assertEqual(opencode["permission"]["bash"], "deny")
+        self.assertEqual(opencode["permission"]["edit"], "deny")
+
     def test_canonical_edd_policy_anchors_remain_present(self) -> None:
         text = (REPO / ".agents/skills/edd-loop/SKILL.md").read_text(encoding="utf-8")
-        normalized = " ".join(text.lower().split())
+        models = (REPO / ".agents/skills/edd-loop/references/models-and-clients.md").read_text(encoding="utf-8")
+        normalized = " ".join((text + models).lower().split())
+        # Packaging anchors across progressive references, not behavior proof.
         required_policy = (
             "no fallback, model substitution, or automatic retry on another model is allowed",
             "an unavailable exact model is `blocked`",
