@@ -1,7 +1,7 @@
 ---
 name: shell-script-audit
-description: "Use when reviewing, auditing, or hardening shell scripts for stability, portability, error handling, edge cases, and best practices. Covers bash and zsh scripts. Do not use for writing new scripts from scratch, non-shell application code, or non-shell languages."
-argument-hint: "Path to script or directory, target shell (bash/zsh), portability scope (macOS, Linux, cross-platform)."
+description: Audit or harden existing Bash, Zsh, and POSIX sh scripts for portability, failure handling, quoting, and safe file operations. Use for code review or targeted fixes to shell scripts. Excludes new script authoring and shell profile customization.
+argument-hint: "Script paths, target shells/platforms, review or fix scope."
 user-invocable: false
 ---
 
@@ -9,156 +9,45 @@ user-invocable: false
 
 ## When To Use
 
-- **Audit**: Reviewing an existing shell script for bugs, fragility, missing error handling, or portability issues.
-- **Harden**: Adding defensive patterns — `set -euo pipefail`, quoting, trap handlers, input validation.
-- **Fix**: Applying targeted fixes for specific shell script issues (race conditions, unquoted expansions, missing checks).
-- **Validate**: Running syntax checks (`bash -n`, `zsh -n`), dry-run verification, and shellcheck analysis.
-
-Do NOT use for writing entirely new scripts from scratch (use standard coding workflow), non-shell languages, or general debugging unrelated to shell scripting.
+Review existing scripts, sourced helpers, or shell snippets used by CI. Apply targeted repairs when the user requests changes. Keep review-only work read-only.
 
 ## Inputs To Collect First
 
-1. **Script path(s)** — file or directory to audit (e.g., `scripts/setup.sh` or `scripts/`)
-2. **Target shell** — bash, zsh, sh, or auto-detect from shebang
-3. **Portability scope** — macOS only, Linux only, or cross-platform
-4. **Audit focus** — full audit, or specific concern (e.g., "error handling only", "portability only")
+Identify paths and entry points, invocation and sourced files, target interpreter/version, host tools and platforms, expected exit statuses, and permitted side effects. Read callers and CI configuration when they choose the shell. A file named `.sh` can still be invoked as Bash or sourced by Zsh. When the contract is ambiguous, record what was checked and which portability claims remain open.
 
 ## Procedure
 
-### Step 1 — Discover and Read Scripts
+### Step 1 — Establish the baseline
 
-Locate all shell scripts in scope:
+Read the changed scripts and relevant callers before execution. Separate sourceable helpers from executables. Select syntax checks for each supported interpreter and run from the project’s intended working directory. Examples for ordinary standalone files:
 
-```bash
-# Find by extension and shebang
-find <target-path> -type f \( -name '*.sh' -o -name '*.bash' -o -name '*.zsh' \) 2>/dev/null
-grep -rl '^#!.*\(bash\|zsh\|sh\)' <target-path> 2>/dev/null
-```
+| Target | Syntax check | Lint |
+| --- | --- | --- |
+| Bash | `env -u BASH_ENV bash --noprofile --norc -n script.bash` | `shellcheck --shell=bash script.bash` |
+| Zsh | `zsh -f -n script.zsh` | Manual Zsh review or project-native tooling. ShellCheck does not support Zsh. |
+| POSIX sh | `sh -n script.sh` with the actual deployment implementation | `shellcheck --shell=sh script.sh` |
 
-For each script:
-1. Read the full file contents
-2. Identify the shebang line to determine target shell
-3. Note the script's purpose from comments or usage functions
+Treat paths above as placeholders. Inspect helpers separately with their caller’s dialect. Use an isolated environment for untrusted scripts, startup files, or linter configuration. When ShellCheck is present, retain diagnostics and exit status. Report unsupported dialects, absent tools and parser-only coverage explicitly.
 
-### Step 2 — Static Analysis
+### Step 2 — Inspect behavior and failure paths
 
-Run automated checks where available:
+Trace how arguments and paths are built, which commands can fail, and what happens after partial work. Use the [review checklist](./references/shell-audit-checklist.md) for conditional error handling, dialect-specific expansion, BSD/GNU differences, cleanup, and side effects. Reproduce relevant failures using fixtures with spaces, empty or dash-prefixed arguments, missing tools, failed pipeline stages, and repeated invocation. Choose cases that match the script’s role.
 
-```bash
-# Syntax check (use the shell from the shebang)
-bash -n script.sh    # for bash scripts
-zsh -n script.zsh    # for zsh scripts
+### Step 3 — Report findings or repair within scope
 
-# ShellCheck (if installed)
-shellcheck -s bash script.sh 2>&1 || true
-```
+Report each issue with severity, file and line, affected caller or input, observed or reasoned behavior, and a targeted fix. Prioritize data loss, incorrect success status, and unintended external changes. When fixes are in scope, preserve documented CLI and exit semantics and keep portability changes within the supported runtime matrix.
 
-If `shellcheck` is not installed, perform manual static analysis covering the same categories.
+### Step 4 — Recheck the same contracts
 
-### Step 3 — Manual Review Checklist
-
-Evaluate each script against these categories. For each finding, note the line number, severity (critical/warning/info), and a concrete fix.
-
-**Error Handling:**
-- Shebang is present and correct for the target shell
-- `set -e` (exit on error) or equivalent is active
-- `set -u` (undefined variable errors) is active
-- `set -o pipefail` catches pipeline failures (bash/zsh)
-- `trap` handlers clean up temp files, restore state on EXIT/ERR/INT
-- Commands that can fail have explicit error checks or `|| { handle; }`
-- Exit codes are meaningful (not all `exit 1`)
-
-**Quoting and Expansion:**
-- All variable expansions are double-quoted: `"$var"`, `"${array[@]}"`
-- Command substitutions are quoted: `"$(command)"`
-- Globs that may expand to nothing are handled (`nullglob`, default values, or explicit checks)
-- No unquoted `$@` or `$*` in contexts where arguments contain spaces
-- Word splitting is intentional, never accidental
-
-**Portability:**
-- No GNU-only flags without checking OS (e.g., `sed -i ''` vs `sed -i`)
-- `[[ ]]` used instead of `[ ]` for bash/zsh (or POSIX `[ ]` for sh)
-- No bashisms in `#!/bin/sh` scripts
-- Path assumptions are documented or configurable (no hardcoded `/usr/local/bin`)
-- `command -v` used instead of `which` for portability
-
-**Input Validation and Edge Cases:**
-- Required arguments are checked before use: `[[ $# -ge N ]]`
-- File/directory existence checked before access: `[[ -f "$path" ]]`
-- Empty string and whitespace inputs are handled
-- Paths with spaces, special characters, and symlinks work correctly
-- Race conditions between check and use (TOCTOU) are minimized
-
-**Security:**
-- No `eval` on user-controlled input
-- No unquoted variables in command position
-- Temp files use `mktemp` (not predictable names)
-- Secrets are not logged or echoed
-- `PATH` is not blindly trusted for security-sensitive operations
-
-**Style and Maintainability:**
-- Functions are used for repeated logic
-- A `usage()` function exists for scripts with arguments
-- Variables use consistent naming convention (UPPER for env/config, lower for local)
-- Complex logic has inline comments
-- Magic numbers and paths are named constants
-
-### Step 4 — Produce Findings Report
-
-Structure findings as a table:
-
-```markdown
-| # | Line | Severity | Category | Finding | Fix |
-|---|------|----------|----------|---------|-----|
-| 1 | 42   | critical | error-handling | `rm -rf $dir` unquoted — could delete wrong path | `rm -rf "$dir"` |
-```
-
-Severity levels:
-- **critical** — data loss, security vulnerability, or script breaks silently
-- **warning** — fragile behavior under edge cases, non-portable construct
-- **info** — style improvement, maintainability suggestion
-
-### Step 5 — Apply Fixes
-
-For each critical and warning finding:
-1. Edit the script to apply the fix
-2. Preserve existing behavior — do not refactor beyond the fix scope
-3. Add a brief inline comment only when the fix is non-obvious
-
-### Step 6 — Validate Changes
-
-After applying fixes, re-run validation:
-
-```bash
-# Re-check syntax
-bash -n script.sh
-
-# Re-run shellcheck if available
-shellcheck -s bash script.sh 2>&1 || true
-
-# Dry-run if the script supports it
-./script.sh --dry-run 2>&1 || true
-```
-
-Confirm:
-- Syntax check passes with no errors
-- No new shellcheck warnings introduced
-- Dry-run (if supported) completes without errors
+Rerun the same interpreter and linter checks for changed scripts. Use disposable fixtures, stub external effects, and assert stdout/stderr, exit status, and resulting files as appropriate. For sourced code, use a small harness that sources it through its normal calling pattern. Verify the meaning of any `--dry-run` flag in source before relying on it. If a target runtime, real service, or platform remains unavailable, identify the exact gap.
 
 ## Completion Checks
 
-- [ ] All scripts in scope have been read and analyzed
-- [ ] Shebang line is correct for each script
-- [ ] `set -euo pipefail` (or shell-appropriate equivalent) is present
-- [ ] All variable expansions are properly quoted
-- [ ] No unguarded `rm`, `mv`, or destructive commands on unquoted paths
-- [ ] Required arguments and file existence are validated before use
-- [ ] No `eval` on untrusted input; no secrets in logs
-- [ ] Findings table is complete with line numbers and concrete fixes
-- [ ] All critical and warning fixes have been applied
-- [ ] Syntax check passes after fixes
-- [ ] Shellcheck (if available) shows no new warnings after fixes
+- Interpreter, minimum version when known, platforms, and invocation mode are recorded.
+- Findings tie to a concrete failure or a clearly labeled source-review inference.
+- Repairs preserve expected successful and failing behavior, with checks run in the correct dialect.
+- The report includes commands, results, and remaining gaps. Static checks establish syntax and lint coverage.
 
 ## References
 
-- [Shell Audit Checklist](./references/shell-audit-checklist.md)
+- [Review checklist and authoritative manuals](./references/shell-audit-checklist.md)

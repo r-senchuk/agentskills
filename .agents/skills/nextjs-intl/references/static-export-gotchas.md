@@ -1,38 +1,12 @@
-# Static Export Gotchas
+# Static export troubleshooting
 
-## "Unable to find next-intl locale" build error
+| Symptom | Check |
+| --- | --- |
+| Routes request headers at build time or cannot find a locale | Check the selected request config, root-param availability, missing legacy `setRequestLocale` in the relevant independently rendered entry point, or another request-time API. Give metadata its validated locale explicitly. |
+| Built homepage works but direct locale routes or translated slugs 404 | Compare the production host's route resolution with `out/`. Check slash policy and `basePath`. Proxy, Next.js runtime rewrites, and the next-intl `pathnames` mapping cannot generate missing export files. |
+| Root only works in `next dev` | Verify root on the exported output. Prefer an existing host redirect or a real exported selector. If using a framework root redirect that produces static HTML, inspect the artifact and served response before making claims about the redirect or its HTTP status. |
+| Dynamic route missing in a specific locale | Review parent static params and child params generation. Check the locale's actual source entry and its final slug. |
+| Message loads the wrong locale or the build cannot resolve the import | Verify the provider and request configuration used by the build. Confirm locale validation, case-sensitive paths and matching exports from the actual message inventory. |
+| Types allow invalid message names | Confirm the v4 `AppConfig` augmentation is included in project typechecking, plus typed ICU arguments if configured. Run the existing key and argument checks across messages. |
 
-The component is missing `setRequestLocale(locale)` before calling `useTranslations`. Add it to every page and layout under `[locale]`.
-
-## Proxy not working in production static export
-
-`src/proxy.ts` is unsupported with `output: 'export'`. Handle `/` at the static host/CDN (Netlify `_redirects`, CloudFront redirect rule), or expose only locale-prefixed entry URLs. Do not use Next.js `redirect()` for this fallback.
-
-## Message file not found
-
-Ensure the import path in `request.ts` resolves from `src/i18n/` to project-root `messages/`:
-
-```typescript
-messages: (await import(`../../messages/${locale}.json`)).default
-```
-
-## Translations not updating in development
-
-Restart the dev server after changing JSON files — the next-intl plugin caches message imports.
-
-## Type safety for translation keys
-
-```typescript
-// src/types/next-intl.d.ts
-import en from '../../messages/en.json';
-
-type Messages = typeof en;
-
-declare global {
-  interface IntlMessages extends Messages {}
-}
-```
-
-## Localized routes out of sync
-
-When adding or changing routes, update both `src/i18n/routing.ts` pathnames and any `scripts/localized-routes.cjs` (or equivalent) used by the project. Run `pnpm build` to verify all locales generate.
+Check positive locale paths and a representative absent locale. Serve actual artifacts when using an export, preserving the host’s routing semantics. Distinguish partial fixture results from a completed production build.

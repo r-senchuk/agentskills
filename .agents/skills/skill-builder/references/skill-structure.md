@@ -1,85 +1,38 @@
-# Skill Structure Reference
+# Skill structure
 
-> Reference: the [Agent Skills specification](https://agentskills.io/specification) and
-> current GitHub Copilot skills guidance. Product-specific fields are optional;
-> keep the portable core valid first.
+## Portable entry point
 
-## Canonical SKILL.md Frontmatter
+A minimal package is a named directory with a `SKILL.md` entry point:
 
 ```yaml
 ---
-name: <kebab-case>                    # Required. Max 64 chars. Must match folder name exactly.
-description: "Use when..."            # Required. What it does and when to use it.
-license: MIT                           # Optional. State the applicable license when sharing.
-argument-hint: "Input1, Input2"       # Optional. Copilot/VS Code slash-command hint.
-user-invocable: false                  # Optional. Hides a background skill from the slash menu.
-disable-model-invocation: true         # Optional. Use only for an explicit-only workflow.
+name: reconcile-release-notes
+description: Reconcile release notes with a repository’s merged changes and tagged versions. Use to draft or review release notes for a named release. Publishing belongs to the release workflow.
 ---
 ```
 
-## Description Field Rules
+- **Name** matches the directory exactly, uses 1–64 lowercase ASCII letters, digits and internal hyphens, and avoids consecutive hyphens.
+- **Description** uses 1–1024 characters. Describe the user's intent and the workflow's result. Mention related terms readers use when they improve routing. Add a boundary for plausible near misses. Use valid YAML quoting or a folded scalar where suitable.
+- The specification defines optional `license`, `compatibility` and `metadata`. Use `compatibility` for meaningful environment requirements and use string metadata values. The specification labels `allowed-tools` experimental. Check target-client support before relying on an experimental field. Enforcement comes from the actual host's tool permissions.
 
-- Must contain trigger keywords that clearly differentiate this skill from others
-- Start with "Use when..." pattern
-- Include synonyms for the action: `create|build|generate` OR `audit|review|inspect`
-- Quote the entire value if it contains colons: `description: "Use when: X"`
-- Max 1024 chars — stay concise enough to be useful among all available skills
-- No vague words: "helpful", "useful", "general", "various"
+## Client extensions
 
-## Recommended Body Convention
+Keep client-specific controls wherever the verified client documents them. For Codex, `agents/openai.yaml` can set UI metadata, declare dependencies and configure `policy.allow_implicit_invocation`. Setting that policy to `false` preserves explicit invocation while disabling implicit invocation in Codex. Validate required declarations against the client's current schema. Some clients document `argument-hint`, `user-invocable` or `disable-model-invocation` separately. Confirm their meaning per client before adding, removing or combining them. A supported display control is separate from permissions and execution behavior.
 
-The following order is a useful default, not a universal parser requirement:
+## Progressive disclosure
 
-1. `## When To Use` — trigger conditions and boundaries
-2. `## Inputs To Collect First` — context to gather before beginning
-3. `## Procedure` — an actionable sequence, often with `### Step N — Title` subsections
-4. `## Completion Checks` — verifiable `- [ ]` items when a checklist fits
-5. `## References` — relative links to supporting files
+Keep `SKILL.md` focused on inputs, the default decision path, required actions and verifiable completion. Include only guidance the agent needs routinely. The Agent Skills guidance suggests staying below 500 lines and 5,000 tokens as an editing heuristic. Repository validators and client loaders define their own actual constraints. A complex workflow can link to focused, shallow references for version branches, gotchas, input schemas or full examples. State when to read each important reference. Keep reusable output templates and fixtures alongside the skill only when portable, sanitized and useful.
 
-A `standard` skill may use another clear body organization suited to its task. Do not remove useful headings solely to satisfy this convention.
+This library's usual sections are `When To Use`, `Inputs To Collect First`, `Procedure`, `Completion Checks`, and `References`. Use a clear alternative when the task benefits from it. Keep relative Markdown links inside the package and select repository templates through the repository's documented path.
 
-## Folder Layout
+## Scripts
 
-```
-.agents/skills/<skill-name>/
-├── SKILL.md                    # Required. Keep the primary procedure focused.
-├── references/
-│   ├── topic-a.md              # Loaded only when referenced
-│   └── topic-b.md
-└── scripts/
-    └── validate.sh             # Executable helpers
-```
+Bundle a script when repeatable transformation or validation benefits from executable logic. Document the interpreter and dependencies, exact invocation and working directory, inputs, outputs, side effects, and exit behavior. Prefer standard tools or existing locked dependencies. Make normal runs non-interactive when practical and failures actionable. Test script examples on benign fixtures and verify actual output and exit status. For effectful commands, specify the scope and failure recovery the task needs. Package contents supply instructions or tooling within the user's existing authority.
 
-`SKILL.md` is the only required file. Supporting documents, templates, assets, and
-scripts are allowed when they are necessary and referenced by the instructions.
+## Primary sources checked 2026-12-02
 
-## Progressive Loading Design
-
-- **Body** (SKILL.md): Core procedure all steps need. Keep focused.
-- **References**: Lookup tables, templates, advanced detail — load only when the step needs them.
-- **Scripts**: Runnable code — reference with relative path in fenced block.
-
-Use references when separating detail makes the main procedure easier to follow or load selectively. There is no fixed line-count threshold.
-
-## Common Frontmatter Mistakes
-
-| Mistake | Fix |
-|---|---|
-| Folder `my-skill`, `name: myskill` | Must match exactly: both must be `my-skill` |
-| `description: Use when: doing X` | Unescaped colon → `description: "Use when: doing X"` |
-| Tab indentation in YAML | Always use spaces |
-| `user-invocable: false` plus `disable-model-invocation: true` | The skill is unreachable; use only one based on the intended behavior |
-| Description without trigger words | Add "Use when...", "Use for...", domain-specific nouns |
-| Description without NOT clause | Add "Do not use for X" to prevent false positives |
-| `name` field > 64 chars | Shorten to max 64 alphanumeric + hyphen characters |
-| `name` uses uppercase, edge hyphens, or `--` | Use 1–64 lowercase letters, digits, and single internal hyphens |
-| Step headings using `## Step N` | Use `### Step N` — steps live under `## Procedure`, so `###` is correct |
-
-## Slash Command Behavior
-
-| `user-invocable` | `disable-model-invocation` | Effect |
-|---|---|---|
-| `true` (default) | `false` (default) | Appears in `/` picker + auto-triggered by model |
-| `false` | `false` | Hidden from picker, auto-triggered only (subagent use) |
-| `true` | `true` | Picker only, NOT auto-triggered |
-| `false` | `true` | Neither — effectively disabled |
+- [Agent Skills specification](https://agentskills.io/specification)
+- [Authoring and progressive disclosure](https://agentskills.io/skill-creation/best-practices)
+- [Scripts in skills](https://agentskills.io/skill-creation/using-scripts)
+- [Codex skills and optional metadata](https://developers.openai.com/codex/skills)
+- [VS Code Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills)

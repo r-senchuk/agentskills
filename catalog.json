@@ -7,7 +7,9 @@
         "notes": "Designs agent briefings across supported client formats; adapt generated outputs to the target client."
       },
       "required_peers": [],
-      "optional_companions": ["skill-builder"],
+      "optional_companions": [
+        "skill-builder"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -21,7 +23,9 @@
         "notes": "For testing AI agents, tool use, and multi-agent workflows; select methods appropriate to the application."
       },
       "required_peers": [],
-      "optional_companions": ["harness-engineering"],
+      "optional_companions": [
+        "harness-engineering"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -35,7 +39,9 @@
         "notes": "Accessible before/after image comparisons for static Next.js pages."
       },
       "required_peers": [],
-      "optional_companions": ["mobile-first-layout"],
+      "optional_companions": [
+        "mobile-first-layout"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -49,7 +55,9 @@
         "notes": "Designs context assembly for LLM applications and agents across frameworks."
       },
       "required_peers": [],
-      "optional_companions": ["harness-engineering"],
+      "optional_companions": [
+        "harness-engineering"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -63,7 +71,10 @@
         "notes": "Conversion-focused UX for home-services and renovation websites."
       },
       "required_peers": [],
-      "optional_companions": ["photo-upload-form-ux", "trust-signal-components"],
+      "optional_companions": [
+        "photo-upload-form-ux",
+        "trust-signal-components"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -91,7 +102,9 @@
         "notes": "Sticky and floating UI patterns for Tailwind CSS v4 Next.js sites."
       },
       "required_peers": [],
-      "optional_companions": ["mobile-first-layout"],
+      "optional_companions": [
+        "mobile-first-layout"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -105,7 +118,10 @@
         "notes": "Operational wrappers and guardrails for tool-using agent and LLM workflows."
       },
       "required_peers": [],
-      "optional_companions": ["agent-testing", "context-engineering"],
+      "optional_companions": [
+        "agent-testing",
+        "context-engineering"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -119,7 +135,9 @@
         "notes": "Photography and visual assets for renovation websites using static Next.js export."
       },
       "required_peers": [],
-      "optional_companions": ["nextjs-ssg"],
+      "optional_companions": [
+        "nextjs-ssg"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -133,7 +151,9 @@
         "notes": "Applies to macOS systems using Homebrew; diagnosis depends on local machine state."
       },
       "required_peers": [],
-      "optional_companions": ["zsh-config-expert"],
+      "optional_companions": [
+        "zsh-config-expert"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -147,7 +167,9 @@
         "notes": "Responsive layouts for Tailwind CSS v4 Next.js sites."
       },
       "required_peers": [],
-      "optional_companions": ["tailwind-v4-theming"],
+      "optional_companions": [
+        "tailwind-v4-theming"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -161,7 +183,9 @@
         "notes": "Specific to next-intl v4 with Next.js 16 App Router, especially static export."
       },
       "required_peers": [],
-      "optional_companions": ["nextjs-ssg"],
+      "optional_companions": [
+        "nextjs-ssg"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -175,7 +199,10 @@
         "notes": "Specific to Next.js 16 App Router projects using static export."
       },
       "required_peers": [],
-      "optional_companions": ["nextjs-intl", "nextjs-tailwind-seo"],
+      "optional_companions": [
+        "nextjs-intl",
+        "nextjs-tailwind-seo"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -189,7 +216,10 @@
         "notes": "Specific to Next.js 16 App Router and Tailwind CSS 4.3 projects."
       },
       "required_peers": [],
-      "optional_companions": ["nextjs-ssg", "tailwind-v4-theming"],
+      "optional_companions": [
+        "nextjs-ssg",
+        "tailwind-v4-theming"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -203,7 +233,10 @@
         "notes": "Quote-request funnels for home-services websites; excludes backend form processing and CRM integration."
       },
       "required_peers": [],
-      "optional_companions": ["cro-home-services", "trust-signal-components"],
+      "optional_companions": [
+        "cro-home-services",
+        "trust-signal-components"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -217,7 +250,9 @@
         "notes": "Routes repository tasks to available specialist agents and reviews their work."
       },
       "required_peers": [],
-      "optional_companions": ["agent-builder"],
+      "optional_companions": [
+        "agent-builder"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -231,7 +266,9 @@
         "notes": "Audits and hardens Bash and Zsh scripts; not for authoring scripts from scratch."
       },
       "required_peers": [],
-      "optional_companions": ["zsh-config-expert"],
+      "optional_companions": [
+        "zsh-config-expert"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -245,7 +282,9 @@
         "notes": "Researches, creates, audits, and refactors Agent Skills."
       },
       "required_peers": [],
-      "optional_companions": ["agent-builder"],
+      "optional_companions": [
+        "agent-builder"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -259,7 +298,10 @@
         "notes": "Specific to Tailwind CSS v4 theme tokens and utility layers."
       },
       "required_peers": [],
-      "optional_companions": ["nextjs-tailwind-seo", "mobile-first-layout"],
+      "optional_companions": [
+        "nextjs-tailwind-seo",
+        "mobile-first-layout"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -273,7 +315,10 @@
         "notes": "Trust UI components for home-services and renovation websites."
       },
       "required_peers": [],
-      "optional_companions": ["cro-home-services", "photo-upload-form-ux"],
+      "optional_companions": [
+        "cro-home-services",
+        "photo-upload-form-ux"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -301,7 +346,10 @@
         "notes": "Audits renovation website pages against brand direction, accessibility, and conversion patterns."
       },
       "required_peers": [],
-      "optional_companions": ["cro-home-services", "trust-signal-components"],
+      "optional_companions": [
+        "cro-home-services",
+        "trust-signal-components"
+      ],
       "verification": {
         "packaging": null,
         "discovery": null,
@@ -315,7 +363,40 @@
         "notes": "Specific to configuring and troubleshooting the Zsh shell."
       },
       "required_peers": [],
-      "optional_companions": ["macos-homebrew-troubleshoot", "shell-script-audit"],
+      "optional_companions": [
+        "macos-homebrew-troubleshoot",
+        "shell-script-audit"
+      ],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "seo-practice-research": {
+      "applicability": {
+        "scope": "general",
+        "notes": "Maintains source-backed SEO and generative-search practice knowledge."
+      },
+      "required_peers": [],
+      "optional_companions": [],
+      "verification": {
+        "packaging": null,
+        "discovery": null,
+        "source_review": null,
+        "behavior": null
+      }
+    },
+    "seo-geo-review": {
+      "applicability": {
+        "scope": "general",
+        "notes": "Reviews websites for search and generative-search discoverability."
+      },
+      "required_peers": [
+        "seo-practice-research"
+      ],
+      "optional_companions": [],
       "verification": {
         "packaging": null,
         "discovery": null,

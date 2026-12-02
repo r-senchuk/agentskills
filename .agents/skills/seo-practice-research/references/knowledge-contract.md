@@ -1,0 +1,5 @@
+# Knowledge contract
+
+Maintain a compact Markdown index for each domain, linking focused records. Each record contains a stable ID, recommendation, why it matters, applicability, evidence classification (documented requirement, platform recommendation, empirical finding or hypothesis), status (active, provisional, disputed or superseded), source links, last successful verification date, and publication/update dates when known. Record source conflicts and limitations alongside claims. Link superseded records to replacements rather than erasing history. `unknown` is valid when a source does not provide a date.
+
+Refresh relevant source-backed claims at review time; revisit other applicable claims after 90 days. Check whether the source itself has changed, not merely that a search result exists. Record a failed check separately without changing the successful verification date. Reports cite actual sources, not just internal record IDs. Do not create a domain index merely for hypothetical future use.

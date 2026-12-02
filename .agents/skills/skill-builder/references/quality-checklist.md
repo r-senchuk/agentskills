@@ -1,46 +1,32 @@
-# Skill Quality Checklist
+# Quality checklist
 
-Use this checklist for judgment-based review after running the repository CLI. The CLI separates errors that violate structural rules from advisory style diagnostics; review warnings in context.
+## Package and compatibility
 
-## Structural review
+- [ ] The actual validator passes for the canonical candidate. Name and description match scope and the skill's directory.
+- [ ] Referenced resources resolve and are loaded at the steps that need them. Package-only files and helper invocations work in the intended layout.
+- [ ] Client-specific metadata and dependencies are appropriate for the intended host. Different clients may select or display the same package differently.
+- [ ] Repository applicability and required peers reflect real prerequisites. Existing artifacts, aliases and unrelated skills are preserved.
 
-From the repository root, run:
+## Procedure and boundaries
 
-```bash
-python3 scripts/skill_library.py check
-```
+- [ ] The entry point states the user's task, required inputs, default procedure, expected delivery and recovery for consequential failures.
+- [ ] The procedure adds domain decisions or tradeoffs. Examples reflect actual APIs, inputs or routines and identify applicability.
+- [ ] Operations that read private data, write, install, or publish respect the task's authority and the host's available permissions. Tool or content failures have a clear fallback or gap report.
+- [ ] Instructions are consistent between the entry point, references and client controls. Implementation changes are within the requested task.
 
-Review any diagnostics for frontmatter parsing and types, the skill name and directory, local Markdown references, catalog membership, and declared peer relationships. Use `python3 scripts/skill_library.py list` to confirm the discovered inventory. Do not parse YAML with `grep` or use shell text matching as a substitute for the CLI.
+## Evidence
 
-## Content review
+- [ ] Material freshness or compatibility claims cite dated, appropriate sources.
+- [ ] Validation distinguishes packaging, client discovery, activation and observed quality. Test an expected failure as well as a success when a consequential check needs confirmation.
+- [ ] Claims of uplift name the baseline, matched conditions, actual results and limits. Unrun evaluations remain unknown.
+- [ ] Private source examples, prompts, transcripts and raw run records stay out of public packages and evidence.
 
-### Description and applicability
+## Troubleshooting
 
-- [ ] Says what the skill does and when it applies
-- [ ] Identifies an important boundary when that prevents likely overlap
-- [ ] Uses domain-specific terms rather than vague claims
-- [ ] Catalog applicability distinguishes general use from project-bound use
-
-### Procedure
-
-- [ ] The workflow is actionable and complete for its stated scope
-- [ ] Each input or prerequisite is collected before it is needed
-- [ ] Commands and code examples are clear and tagged with their language
-- [ ] Failure handling and limitations are included where relevant
-- [ ] Local references are relative, resolve, and add useful detail
-- [ ] The organization supports selective reading without unnecessary duplication
-
-### Completion and evidence
-
-- [ ] Completion checks, if used, are observable and verifiable
-- [ ] Claims are bounded to the evidence actually collected
-- [ ] Unknown evidence remains unknown; no behavioral success is inferred from structural validation
-- [ ] Private prompts, transcripts, and analytics are not placed in public skill files or catalog records
-
-## Recommended body convention
-
-The repository's recommended default headings, in order, are `When To Use`, `Inputs To Collect First`, `Procedure`, `Completion Checks`, and `References`. They are a convention rather than a universal parser requirement. A `standard` skill may use another clear organization that fits its task.
-
-## Upstream contribution review
-
-Before submitting to [github/awesome-copilot](https://github.com/github/awesome-copilot), use its current contribution guide and validation instructions. Check for a concrete gap and meaningful uplift, review overlap, and record actual client behavior evidence when available. Upstream validation is separate from this repository's local checks.
+| Observation | First check |
+| --- | --- |
+| Skill absent in a new session | Resolved path, effective discovery root, frontmatter errors and target client's loading rules. |
+| Skill discovered, missing a matching request | Active revision, invocation mode and the intent category in the description. Reproduce in a fresh session without naming the skill. |
+| Skill triggers on a near miss | Name the neighboring task that has a different workflow and test realistic positive and negative variants. |
+| Skill activates, output falls short | Inspect the actual output, references loaded, trace and verifier. Fix the specific ambiguity or validation gap. |
+| Relative resource fails | Resolve against the including document and check that packaging preserves the file and path. |

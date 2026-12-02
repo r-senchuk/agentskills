@@ -27,15 +27,21 @@ Inspect repository instructions, HEAD/branch, staging, dirty and untracked paths
 
 The coordinator owns the EDD, dependency order, integration, shared resource control and current status. Record permissions separately for local edits, commit, push, deployment and external messages; honor existing authorization without asking twice. A model choice or skill invocation grants no additional tool or external-effect permission.
 
+Before broad edits or worker dispatch, run the smallest representative check through the actual required build/test path when execution permissions, subprocesses or dependencies are uncertain. A standalone capability probe does not establish toolchain readiness. Reuse valid current evidence; avoid an expensive full baseline merely as ritual. Diagnose blocked required execution before producing a large candidate.
+
 ### Step 2 — Write the EDD and execution plan
 
 Before implementation edits, record observable criteria, phase-specific acceptance, exact checks/pass conditions, evidence targets, bounded rounds and exclusions. Distinguish required criteria for this phase from later dependencies and advisory research gaps. Missing required authority or evidence blocks that phase; it need not stop independent authorized stages.
+
+Use outcome-based criteria. For consequential checks, identify a representative expected failure or negative control, and define an independent manual or semantic check only when the outcome requires it. Map requested outcomes to implementation or explicit remaining dependencies. Plans and evidence-collection briefs do not satisfy requested implementation. Propose staging without silently reducing scope. Keep one current task record linked to raw evidence; avoid duplicating mutable status across reports.
 
 For larger work, define stage IDs, dependencies, specialist expertise, exact output ownership, model/reasoning, inputs, acceptance and the next action. Separate design, implementation, independent acceptance, release and outcome evaluation where their evidence differs. Do not invent extra stages for a small task.
 
 In Plan Mode or explicit `plan`, return the EDD and assignments, then stop: no implementation edits, worker execution or verifier calls. Read-only planning checks are allowed. In `resume`, reconcile current bytes, receipts, amendments and consumed budget before proceeding; never restart from stale summaries.
 
 ### Step 3 — Assign bounded specialist work
+
+For optional Vibe, agy and Jev roles, use the [tool selection and evidence guidance](./references/models-and-clients.md#optional-tool-roles).
 
 Select model and reasoning by task risk using the model reference; honor explicit user selections. Delegate only independent work worth the extra context/coordination. Keep short dependent work with the coordinator. On Codex use at most two independent built-in workers concurrently, or a lower host limit. Serialize shared builders, native browsers and external writers. Workers may not delegate.
 
@@ -47,17 +53,19 @@ Smoke-check a representative harness case before broad validation, especially wh
 
 Classify failures as product, harness, infrastructure/access or unavailable evidence. Preserve the original result. Change an oracle only when independently checked requirements and raw behavior support the correction, retaining negative controls; never weaken a check merely to obtain a pass. Record staged passes honestly instead of claiming a failed whole command succeeded.
 
-Bind results to actual source/artifact hashes and build configuration. Distinguish designed, rendered, application-tested, deployed and outcome-observed evidence. Intercept external collectors/handoffs before synthetic QA. A different CI artifact requires comparison and affected reacceptance before promotion.
+Bind results to actual source/artifact hashes and build configuration. When parallel work is integrated, recheck cross-branch contracts against the combined candidate. Distinguish designed, rendered, application-tested, deployed and outcome-observed evidence. Intercept external collectors/handoffs before synthetic QA. A different CI artifact requires comparison and affected reacceptance before promotion.
 
 ### Step 5 — Obtain fresh independent verification
 
 Only after all required deterministic checks for this phase pass, start a fresh verifier at the exact model/reasoning resolved in the EDD. The verifier is read-only and may not delegate. Provide the normalized task, EDD/amendments, changed paths/diff and raw check artifacts with provenance, not worker conclusions or prior reviewer verdicts. The coordinator runs commands the verifier cannot run.
 
-Require exactly one verdict: `VERIFIED`, `INCOMPLETE` or `BLOCKED`, scoped to the EDD phase and candidate. Advisory unknowns do not become hidden vetoes. The coordinator independently inspects artifacts and findings before integration; correct mistaken rejections explicitly.
+Require exactly one verdict: `VERIFIED`, `INCOMPLETE` or `BLOCKED`, scoped to the EDD phase and candidate. Advisory unknowns do not become hidden vetoes. The coordinator independently inspects artifacts and findings before integration. Pause promotion if the candidate changed during verification, and recover using the evidence reuse rule in the contracts. Correct mistaken rejections explicitly.
+
+A blocked build can permit a separately labeled diagnostic source review under the same model/read-only permission contract when it advances a concrete diagnosis. It returns findings, not an acceptance verdict, and cannot clear the missing gates. Use this mode only if the active adapter permits diagnostic findings without an acceptance verdict; otherwise retain coordinator source inspection without broadening reviewer permissions.
 
 ### Step 6 — Repair within the budget or stop
 
-A round is one bounded implementation attempt, deterministic gate and, only after that passes, fresh verification. Failed gates still consume the round. Reuse the owner for narrow repairs; no silent model fallback or budget reset. Unavailable selected models/permissions block dispatch, not a claim that implementation failed.
+A product round is a bounded candidate repair/evaluation attempt with deterministic checks and, after required gates pass, fresh acceptance verification. Product failures consume a round; interruption solely by infrastructure/access, unavailable evidence or an established harness defect keeps its round open. Count recovery separately, defaulting to two executions per blocking cause (initial failure plus one justified recovery). Classify before charging a round. Retry only with a relevant change or bounded transient-failure hypothesis; a generic approval or unrelated successful probe is not recovery evidence. Stop unchanged retries. Reuse the owner for repairs; no silent model fallback or budget reset. Follow the contracts for mixed failures and resumption.
 
 `INCOMPLETE` permits repair within remaining scope/budget; `BLOCKED` ends the affected phase with a named dependency and safe next action. At the final configured round, unresolved work is `BLOCKED`. Changing criteria, models or budgets requires the authority described in the contracts; a later instruction such as “deploy” is not an implicit waiver of a recorded acceptance gate.
 
@@ -77,6 +85,7 @@ Commit, push, release, indexing submissions and external messages only within th
 - [ ] Dependency/ownership plan proportional; no concurrent writers to shared resources.
 - [ ] Deterministic gate passed before fresh independent verification; failures and repairs remain traceable.
 - [ ] Final verdict matches the actual candidate/phase and resolved round limit; no silent substitution or gate waiver.
+- [ ] Product rounds and recovery executions are distinct; retries have a relevant reason and plans are not reported as implemented outcomes.
 - [ ] Status, evidence, external-write readback and cleanup truthful; unavailable checks/outcomes stay unknown.
 
 ## References

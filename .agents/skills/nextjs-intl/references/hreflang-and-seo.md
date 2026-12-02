@@ -1,65 +1,26 @@
-# Hreflang and SEO
+# Locale metadata and hreflang
 
-## Hreflang helper
+Generate metadata from the same route inventory as navigation and static generation. Resolve locale from awaited route params. Pass it explicitly to `getTranslations` in `generateMetadata` when using the legacy request-locale approach.
 
-```typescript
-// src/lib/hreflang.ts
-import { routing } from '@/i18n/routing';
+For each content record, build its map of **existing equivalent absolute public URLs**. Include the current page among the alternates. Build the route using the appropriate `getPathname({locale, href})` or the explicit host mapping. For dynamic content supply the locale's actual slug, not the current locale's slug. Normalize the public origin/domain, base path and trailing slash according to production. `getPathname` does not add a configured `basePath` by itself.
 
-type HreflangEntry = {
-  rel: 'alternate';
-  hrefLang: string;
-  href: string;
-};
+Example metadata construction once the URLs have been resolved:
 
-export function generateHreflangTags(
-  pathname: string,
-  baseUrl: string
-): HreflangEntry[] {
-  const tags: HreflangEntry[] = routing.locales.map((locale) => {
-    const localePath = locale === routing.defaultLocale
-      ? pathname
-      : `/${locale}${pathname}`;
+```ts
+import type {Metadata} from 'next';
 
-    return {
-      rel: 'alternate',
-      hrefLang: locale,
-      href: `${baseUrl}${localePath}`,
-    };
-  });
-
-  tags.push({
-    rel: 'alternate',
-    hrefLang: 'x-default',
-    href: `${baseUrl}${pathname}`,
-  });
-
-  return tags;
-}
-```
-
-## Use in generateMetadata
-
-```typescript
-import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
-import { routing } from '@/i18n/routing';
-
-const BASE_URL = 'https://www.example.com';
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'metadata' });
-
+export function languageAlternates(
+  canonical: string,
+  equivalents: Record<string, string>,
+  fallback?: string
+): Metadata['alternates'] {
   return {
-    title: t('title'),
-    alternates: {
-      languages: Object.fromEntries(
-        routing.locales.map((loc) => [loc, `${BASE_URL}/${loc}`])
-      ),
-    },
+    canonical,
+    languages: fallback ? {...equivalents, 'x-default': fallback} : equivalents
   };
 }
 ```
 
-For full metadata templates including OG tags, load `.agents/skills/nextjs-tailwind-seo/SKILL.md`.
+Provide `x-default` if there is an appropriate default destination, such as a real language selector. Assign each published, indexable translation its own canonical unless another documented duplicate policy applies. Check reciprocal alternates and exclude unavailable or non-equivalent locales. Ensure the sitemap or proxy-generated header, if present, agrees with the HTML. When manually generating a more accurate alternate set for a proxy-backed site, consider disabling the automatic alternate links if they conflict. Follow the project's verified metadata precedence.
+
+Inspect generated HTML and request representative URLs using production-like host behavior. Compare the canonical to the final public URL and resolve all alternates in the set. A working development URL cannot establish that the exported localized path exists.

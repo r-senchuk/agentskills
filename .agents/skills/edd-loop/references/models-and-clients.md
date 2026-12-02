@@ -13,6 +13,8 @@ These defaults reflect the user's chosen workflow as of 28 October 2026, not a b
 
 Select expertise before model. For routine tasks medium reasoning may suffice; an explicit user or EDD override must be recorded. Do not assume all agents need high reasoning. If a task outgrows its brief, return a replan recommendation; do not change model, scope or retry budget mid-run without an authorized amendment. Prefer coordinator execution for tiny dependent steps rather than dispatch overhead. Never use implementation-worker self-review as the independent verifier.
 
+Resolve roles from the active host's exposed capabilities before fixing assignments. A named implementation adapter is optional unless its configuration supplies a required tool, permission or behavior. If absent, record an available worker with the same expertise, model/reasoning and enforceable constraints when those capabilities suffice; no extra user approval is needed for a routine equivalent assignment. If capability/model equivalence is unavailable, stop that assignment. This never permits replacing the enforced read-only acceptance verifier with a generic writer or treating an on-disk adapter as loaded in the current session.
+
 For the selected model/reasoning, no fallback, model substitution, or automatic retry on another model is allowed. An unavailable exact model is `BLOCKED` for that dispatch. Offer an explicit alternative or continue independent unaffected stages; do not call infrastructure refusal an implementation failure. A user-authorized alternative is a new recorded selection, not evidence the original attempt succeeded.
 
 ## Codex
@@ -30,3 +32,11 @@ The packaged OpenCode worker supports the simple Luna profile only. For a Terra/
 ## Capability preflight
 
 Record client and invocation mode; resolved skill/contract path; task-stage selection; model/reasoning source; actual read/edit tool availability and verifier restrictions (enforced versus instruction-based); input visibility; host concurrency and budget. Repeat when those conditions change and before each fresh verifier, reusing unchanged verified fields. Report requested versus reported identity distinctly. No inspection of credentials, opaque private histories or raw reasoning is needed.
+
+## Optional tool roles
+
+- **Vibe** can perform a bounded review or produce an isolated edit through its supervisor. Check preparation for the selected candidate and use a fresh grant for the exact request. Record the supplied context and observed reads when available. Independently validate the exported result against the EDD.
+- **agy** can perform a bounded review through the experimental supervisor backend when the selected configuration passes preparation. The live stock-review evidence covers the configuration with the supervisor hook enforcing tool policy. Hosted edits and strict-mode preparation require their own evidence.
+- **Jev** can answer a bounded semantic question with defined choices, such as classifying a finding against the EDD criteria. Record the question, choices and judgment. The coordinator retains acceptance responsibility. Required deterministic checks and fresh verification still apply.
+
+Choose only roles that advance the task. Preserve the EDD's resolved permissions, model requirements and evidence scope.

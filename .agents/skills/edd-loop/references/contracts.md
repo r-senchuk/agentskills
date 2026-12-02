@@ -15,7 +15,11 @@ Use this record for the current task, not as a requirement to build a tracking s
 
 Accept `max=N` only as the first whitespace-delimited token after `$edd-loop` or supported `/edd-loop`. N must be a base-10 positive integer; an invalid leading token is `BLOCKED`, not guessed or clamped. Remove only that token when normalizing the task. A later phrase such as `set max=5 in config` is task content. Resolve optional `plan`, `implement` or `resume` next; otherwise use the user's/client's explicit mode, defaulting to implementation. Do not mistake a mention of the skill as an editing target for an execution request.
 
-Default to three rounds. A round comprises implementation, its deterministic gate and, only on gate success, a fresh verifier. A failed deterministic gate consumes its round. Plan-only preflight and unavailable worker dispatch consume no implementation round; record infrastructure attempts separately. If a requested limit exceeds the available validation budget, stop for a decision rather than silently changing it.
+Default to three product rounds. A round comprises a bounded candidate repair/evaluation attempt, its deterministic checks and, only on required gate success, fresh acceptance verification. A demonstrated product failure or completed substantive acceptance evaluation consumes the round. Interruption solely by infrastructure/access, unavailable evidence or an independently established harness defect keeps the same round open, including a verifier's `BLOCKED` response solely for such a dependency. If any required check or verifier finding established a product defect, consume the round even when infrastructure also failed. Unclassified failures stay unresolved, not automatically exempt. Plan-only preflight and unavailable dispatch consume no product round.
+
+Bound recovery separately: default two executions per distinct blocking cause, including the initial failure and at most one justified retry. Record the cause, command, candidate/config identity, relevant intervention or transient-failure hypothesis, and result. Do not spend the retry without a plausible change; stop sooner when no authorized recovery exists. Exhausted recovery means the affected phase is `BLOCKED`, even with product rounds remaining. A new message, renamed log, identical error or unrelated successful probe does not reset recovery. Reopen only with evidence of a relevant external-state change or an explicit recovery-budget amendment, within overall validation/time/cost limits. Authorization permits an action; it does not prove technical recovery. No repeated permission bypasses or silent build-system substitution.
+
+`max=N` limits product rounds, not recovery executions. On an older EDD, preserve historical accounting and propose an explicit migration amendment before applying these revised rules; do not retroactively reset budgets. If a requested limit exceeds available validation resources, stop for a decision rather than silently changing it.
 
 A single task has one limit; a staged program records a separate bounded limit per implementation stage and an overall validation budget before dispatch. `max=N` supplies each stage's limit unless an explicit existing EDD states otherwise; do not invent stages to multiply retries. On resume preserve actual rounds consumed. An explicit new limit needs a recorded amendment; a repeated invocation does not reset an existing stage's budget.
 
@@ -40,13 +44,13 @@ Deterministic gate: <exact commands, environment, exit/output pass conditions>
 Assignments: <stage ID, dependencies, expertise, exact owned paths, input references>
 Dispatch: <per role exact model/reasoning, source of selection, effective permissions>
 Input delivery: <source/base + overlay or artifact hashes, how worker receives them>
-Budget: <resolved round limit, consumed rounds and total validation constraints>
+Budget: <product-round limit/consumed/open round; recovery executions per cause; total validation constraints>
 Verifier: <fresh read-only role and exact selected model/reasoning>
 Amendments: <revision, prior rule, explicit decision/authority, effect on evidence>
 Current state: <phase/candidate, verification verdict if run, next action and owner>
 ```
 
-For a small task combine fields in a compact record; do not generate empty registers. Each required criterion needs a check and evidence target. Label human/manual checks explicitly instead of forcing every criterion into a shell command. If a required check cannot run, stop that phase before implementation unless it belongs to a documented later stage. Never promise its completion from emulation or source inspection.
+For a small task combine fields in a compact record; do not generate empty registers. Each required criterion needs a check and evidence target. Give the check an expected observable outcome and enough scope to recognize a negative result. Confirm that consequential assertions fail on a known-bad artifact or input when feasible. Judge quality where appropriate against a stated rubric and examples; use direct state assertions for effect, authority and format. Label human/manual checks explicitly instead of forcing every criterion into a shell command. If a required check cannot run, stop that phase before implementation unless it belongs to a documented later stage. Never promise its completion from emulation or source inspection.
 
 ## Criteria, authority and amendments
 
@@ -61,6 +65,8 @@ Required means required **for the named acceptance scope**, not universally a re
 | Exposure/outcome | deployed / message attempted / received / business outcome observed |
 
 A missing metric is not zero, an indexing request is not indexing, and a file read is not comprehension. Design boards, headless tests, native browser zoom and real-device tests establish different claims.
+
+Resolve short approvals from context: “I authorize” can approve one clearly pending action, but if several materially different permissions were presented, do not choose between exact copy, release, account changes and extra budget. Continue already authorized independent work; ask one concise question naming the unresolved choices before dependent actions. Bind exact-copy approval to bytes actually presented or clearly linked for review, not unseen wording inferred from a general progress summary. Do not ask again for authority already established in the conversation.
 
 Fix criteria before work. Add a discovered safety requirement only with its applicable source/authority; otherwise propose it as advisory. Do not turn missing research, human studies or provider reports into new release vetoes by default. Conversely, an unmet recorded required criterion remains unmet.
 
@@ -103,7 +109,7 @@ The coordinator runs checks the verifier cannot execute. Require filesystem read
 
 ## Evidence and deterministic gate
 
-Smoke-check a representative case before a broad run, without reducing the agreed coverage. For each required command retain command/runtime/config, exit status, candidate identity and evidence reference. A pass on another build configuration cannot clear the intended artifact. Source manifests must state coverage; selected files are not a whole-repository proof.
+Smoke-check a representative case before a broad run, without reducing the agreed coverage. For each required command retain command/runtime/config, exit status, candidate identity and evidence reference. A pass on another build configuration cannot clear the intended artifact. Validate composed interfaces after integrating disjoint work; component receipts do not exercise changed interactions. Source manifests must state coverage; selected files are not a whole-repository proof.
 
 Classify a failure before repair:
 
@@ -114,9 +120,11 @@ Classify a failure before repair:
 | Infrastructure/access | Keep code/model outcome separate; stop dependent work or use an expressly authorized alternative with separate attribution. |
 | Unavailable evidence | NOT RUN or UNKNOWN, never PASS/zero; block only criteria required for this phase. |
 
-A failing required deterministic gate skips the verifier for that round. For semantic/manual required criteria, obtain the specified evidence and let the verifier assess it after deterministic success. Run one stable broad check when required; after repairs rerun affected commands plus anything whose assumptions were invalidated. If an original whole command failed and only affected parts were rerun, report combined evidence, not whole-command success.
+For infrastructure recovery inspect the exact failing operation and effective execution mode. Prefer a small check through the actual toolchain. A socket test, successful parent process or granted permission establishes only that observation, not child-build/full-command success. After an authorized intervention, rerun the affected required operation within recovery limits. An alternate compiler, mock provider or CI path needs an explicit recorded configuration/evidence decision before use. An authorized equivalent path can supply acceptance evidence only for its actual candidate/artifact against the unchanged required criteria.
 
-Freeze source, build mode and artifact identity at acceptance. A rebuilt CI export or changed configuration invalidates affected receipts: compare it, explain differences, test affected behavior and obtain fresh scoped verification. Preserve original rejected output before corrections or fallback. Collect no credentials, passenger data, private messages or raw reasoning in the evidence packet. Keep public citations source-to-claim traceable; inaccessible sources are unverified, not automatically false.
+A failing required deterministic gate skips acceptance verification. A separately labeled diagnostic source review may inspect a concrete issue under the same model/read-only permission contract, without an acceptance verdict or gate waiver. Confirm the active adapter permits this mode; an acceptance-only brief or adapter cannot be repurposed implicitly. Otherwise use coordinator source inspection. For semantic/manual required criteria, obtain the specified evidence and let the acceptance verifier assess it after deterministic success. Run one stable broad check when required; after repairs rerun affected commands plus anything whose assumptions were invalidated. If an original whole command failed and only affected parts were rerun, report combined evidence, not whole-command success.
+
+Freeze source, build mode and artifact identity at acceptance. Before promotion, confirm the verified candidate ID still matches the candidate being promoted. Reuse earlier check evidence only where inputs, command and configuration match or a specific unaffected dependency boundary is documented. If candidate identity changed, rerun affected checks and obtain fresh scoped verification before promotion. A rebuilt CI export or changed configuration invalidates affected receipts: compare it, explain differences, test affected behavior and obtain fresh scoped verification. Preserve original rejected output before corrections or fallback. Collect no credentials, passenger data, private messages or raw reasoning in the evidence packet. Keep public citations source-to-claim traceable; inaccessible sources are unverified, not automatically false.
 
 ## Verdicts and resumption
 
