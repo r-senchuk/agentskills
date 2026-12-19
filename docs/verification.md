@@ -42,4 +42,20 @@ Upstream repository validation is separate from these local checks. The upstream
 
 ## Manual Codex discovery check
 
-Codex client discovery has not been manually exercised for this library. To record future discovery evidence, install a selected skill into a temporary home, open a fresh Codex session, ask for a task that clearly matches the skill, and record the client version, selected skill, tested revision, observable result, and limitations. Keep private prompt and transcript data in the private run area; do not represent this manual procedure as completed evidence.
+To record client discovery and activation evidence, use native workspace discovery or an isolated installation, open a fresh session, and record the client version, skill path, revision, and observed entries. Test implicit activation with a representative request and a near miss, or verify both implicit exclusion and explicit selection for an explicit-only skill. Compare output quality separately if the change makes an uplift claim. Keep raw prompts and transcripts in the private run area.
+
+For EDD, keep the Codex sandbox probe, actual verifier result, native Antigravity discovery, and supervised `agy` results as separate observations. See the [Codex verification](../.agents/skills/edd-loop/references/codex-verification.md) and [Antigravity qualification](../.agents/skills/edd-loop/references/antigravity-qualification.md) procedures. Use `migration-preview` before a link migration and prove discovery without a duplicate before removing it.
+
+## EDD qualification results
+
+The standalone Codex launcher passed the native read-and-denied-write fixture. Codex CLI 0.178.0 reported the read-only sandbox, approval policy `never`, and GPT-6.2 Sol with medium reasoning. Three live synthetic packets exercised verdict handling:
+
+| Packet | Observed verdict | Exit status |
+| --- | --- | --- |
+| Exact required stdout and successful runner record | `VERIFIED` with the matching stdout | 0 |
+| Runner record absent for the required criterion | `BLOCKED` with the evidence gap | 2 |
+| Runner succeeded but stdout differed, with a repair round available | `INCOMPLETE` with the mismatch and repair scope | 1 |
+
+These observations apply to the standalone inline-evidence launcher and these fixtures. The failing-check packet was a verdict test. Production dispatch still follows the required deterministic gate. Launcher SHA-256 `026bbf72e2de5e95edf6c234ac01b6dc2716200778a98013ebcaf882e3be5070`. Contract SHA-256 `763fd4170cb3cedccec9cb3af0b2812cd667ecfc893e264771070d28abdb0f88`.
+
+Supervised `agy` 1.5.31 with Vibe Supervisor 2.2.3 failed strict preparation. The allowed control read ended without a tool response, so the hook denial and stream attribution checks could not pass. Hosted review remains blocked by preparation. Candidate SHA-256 `b316c18a413abf1224bc2fa70b8a96adb62d76a3014ff1bdb755655b4155dc20`. Preparation report SHA-256 `abf3e831567f870fddc3500b66dc6894e4594aa45936f83f0579f4910cdf82a4`.

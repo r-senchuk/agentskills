@@ -119,7 +119,10 @@ class EddPolicyFixtureTests(unittest.TestCase):
         policy = yaml.safe_load((skill / "agents/openai.yaml").read_text())
         self.assertIs(policy["policy"]["allow_implicit_invocation"], False)
         codex = tomllib.loads((REPO / ".codex/agents/edd_verifier.toml").read_text())
-        self.assertEqual(codex["sandbox_mode"], "read-only")
+        self.assertNotIn("sandbox_mode", codex)
+        self.assertIn("developer_instructions", codex)
+        for feature in ("shell_tool", "apps", "plugins", "memories", "request_permissions_tool"):
+            self.assertIs(codex["features"][feature], False)
         opencode_path = REPO / ".opencode/agents/edd-sol-verifier.md"
         opencode = yaml.safe_load(opencode_path.read_text().split("---", 2)[1])
         for tool in ("bash", "edit", "task"):

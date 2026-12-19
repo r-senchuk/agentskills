@@ -75,9 +75,9 @@ def expected_adapters(repo: Path, client: str, names: list[str] | None = None) -
         if client == 'codex':
             text = '# ' + provenance + '\n'
             text += f'name = {json.dumps(name)}\ndescription = {json.dumps(metadata["description"], ensure_ascii=False)}\n'
-            if not tools.intersection({'edit', 'execute'}):
-                text += 'sandbox_mode = "read-only"\n'
             text += 'developer_instructions = ' + json.dumps(body, ensure_ascii=False) + '\n'
+            if 'execute' not in tools:
+                text += '\n[features]\nshell_tool = false\n'
             tomllib.loads(text)
             output = repo / '.codex/agents' / (name + '.toml')
         else:

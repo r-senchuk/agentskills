@@ -43,9 +43,9 @@ In Plan Mode or explicit `plan`, return the EDD and assignments, then stop: no i
 
 For optional Vibe, agy and Jev roles, use the [tool selection and evidence guidance](./references/models-and-clients.md#optional-tool-roles).
 
-Select model and reasoning by task risk using the model reference; honor explicit user selections. Delegate only independent work worth the extra context/coordination. Keep short dependent work with the coordinator. On Codex use at most two independent built-in workers concurrently, or a lower host limit. Serialize shared builders, native browsers and external writers. Workers may not delegate.
+Select model and reasoning by task risk using the model reference; honor explicit user selections. Delegate only independent work worth the extra context/coordination. Keep short dependent work with the coordinator. On Codex use at most two independent built-in workers concurrently, or a lower host limit. Serialize shared builders, native browsers and external writers. Workers may not delegate. Where project rules require one writer, give specialists disjoint read-only lanes and keep all edits with the coordinator.
 
-Keep briefs at or below 400 tokens, with paths to the EDD, inputs and exact owned outputs. For isolated workers, establish that unpublished inputs are actually accessible with their intended bytes; paths or successful reads alone do not prove understanding. Preserve context limits in the handoff. Do not pass implementation conclusions to the fresh verifier.
+Keep briefs at or below 400 tokens, with paths to the EDD, inputs and exact owned outputs. For isolated workers, establish that unpublished inputs are actually accessible with their intended bytes; paths or successful reads alone do not prove understanding. Preserve context limits in the handoff. After integration, reuse a lane specialist for a focused review of the actual diff when useful. Treat that review as diagnostic input. Do not pass implementation conclusions to the fresh verifier.
 
 ### Step 4 — Implement and validate the candidate
 
@@ -53,11 +53,11 @@ Smoke-check a representative harness case before broad validation, especially wh
 
 Classify failures as product, harness, infrastructure/access or unavailable evidence. Preserve the original result. Change an oracle only when independently checked requirements and raw behavior support the correction, retaining negative controls; never weaken a check merely to obtain a pass. Record staged passes honestly instead of claiming a failed whole command succeeded.
 
-Bind results to actual source/artifact hashes and build configuration. When parallel work is integrated, recheck cross-branch contracts against the combined candidate. Distinguish designed, rendered, application-tested, deployed and outcome-observed evidence. Intercept external collectors/handoffs before synthetic QA. A different CI artifact requires comparison and affected reacceptance before promotion.
+Bind results to actual source/artifact hashes and build configuration. When parallel work is integrated, recheck cross-branch contracts against the combined candidate. Distinguish designed, rendered, application-tested, deployed and outcome-observed evidence. Intercept external collectors/handoffs before synthetic QA. A different CI artifact requires comparison and affected reacceptance before promotion. When a commit or package is in scope, validate the exact candidate in isolation from unrelated staged, unstaged, untracked and ignored inputs. Use the [candidate evidence rules](./references/contracts.md#evidence-and-deterministic-gate).
 
 ### Step 5 — Obtain fresh independent verification
 
-Only after all required deterministic checks for this phase pass, start a fresh verifier at the exact model/reasoning resolved in the EDD. The verifier is read-only and may not delegate. Provide the normalized task, EDD/amendments, changed paths/diff and raw check artifacts with provenance, not worker conclusions or prior reviewer verdicts. The coordinator runs commands the verifier cannot run.
+Only after all required deterministic checks for this phase pass, start a fresh verifier at the exact model/reasoning resolved in the EDD. Establish the effective permission boundary before dispatch. The verifier is read-only and may not delegate. For Codex use the [verification routes and sandbox probe](./references/codex-verification.md). Provide the normalized task, EDD/amendments, changed paths/diff and raw check artifacts with provenance, not worker conclusions or prior reviewer verdicts. The coordinator runs commands the verifier cannot run.
 
 Require exactly one verdict: `VERIFIED`, `INCOMPLETE` or `BLOCKED`, scoped to the EDD phase and candidate. Advisory unknowns do not become hidden vetoes. The coordinator independently inspects artifacts and findings before integration. Pause promotion if the candidate changed during verification, and recover using the evidence reuse rule in the contracts. Correct mistaken rejections explicitly.
 
@@ -75,7 +75,7 @@ Keep one current status record pointing to immutable evidence; retain historical
 
 Use progress messages for phase changes, actionable failures, decisions and completion. During unchanged external waits, follow host communication requirements with sparse heartbeats; do not create extra agents to poll the same operation or replay an uncertain write. Respect any tighter user limits.
 
-Commit, push, release, indexing submissions and external messages only within their actual authorization. After authorized writes verify saved/live state; future observation windows begin at actual exposure, not a plan date. Planning a follow-up does not create an automation. Clean up owned resources, preserve unrelated work, and name retained artifacts needed for reproduction.
+Commit, push, release, indexing submissions and external messages only within their actual authorization. After authorized writes verify saved/live state. For a commit, check its tree against the verified candidate and confirm the disposition of remaining changes; require a clean checkout only if requested. For a release, future observation windows begin at actual exposure, not a plan date. Planning a follow-up does not create an automation. Clean up owned resources, preserve unrelated work, and name retained artifacts needed for reproduction.
 
 ## Completion Checks
 
@@ -91,6 +91,8 @@ Commit, push, release, indexing submissions and external messages only within th
 ## References
 
 - [EDD records, briefs, evidence and convergence](./references/contracts.md)
-- [Model selection and Codex/OpenCode bindings](./references/models-and-clients.md)
+- [Model selection and client bindings](./references/models-and-clients.md)
+- [Codex verification](./references/codex-verification.md)
+- [Antigravity and supervised agy qualification](./references/antigravity-qualification.md)
 - [Behavior scenarios for maintainers](./references/scenarios.md)
 - [Dated primary sources and design rationale](./references/sources.md)

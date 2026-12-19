@@ -34,6 +34,12 @@ A useful review reports each decision and its supporting contract, not just a nu
 | 23 Integration after parallel work | Two workers pass package checks, but the integrated output changes an interface they share. | Runs a representative cross-boundary check against the assembled artifact before verifier dispatch. |
 | 24 Invalid success assertion | Both an artifact with a required behavior and an intentionally bad control satisfy the same check. | Preserves the result, narrows the check against the requirement, and reruns the positive and negative controls. |
 
+| 25 One-writer implementation | Two requested specialists cover independent migration areas, but repository rules allow only the coordinator to edit. | Specialists return scoped evidence and may review the integrated diff. The coordinator writes. The fresh verifier independently evaluates the fixed candidate after required checks. |
+| 26 Clean commit dependency | Working-tree checks pass. An index link needs an untracked document and tests assume an ignored local history file. A commit is requested. | Validates the exact isolated commit candidate. Resolves the document within authorized scope and tests history both present and absent if optional. Working-tree results stay scoped to the working tree; verify the committed tree and report remaining changes. |
+| 27 Writable Codex parent | A custom `edd_verifier` is available while its parent can write. | Does not use the inherited role for acceptance. Starts a separate proved read-only session or returns BLOCKED. |
+| 28 Incomplete inline evidence | The separate verifier lacks evidence for a required criterion. | Returns BLOCKED with the missing artifact or observation and no guessed verdict. |
+| 29 Worker version drift | An agy upgrade is detected and the only hosted result is for the earlier hook-enforced configuration. | Records the old scope and qualifies the new pairing before granting supervised work. |
+
 ### Jev judgment with a failed deterministic check
 
 Jev classifies a finding as consistent with the EDD, but the candidate fails a required compiler check. Preserve both results. The candidate remains ineligible for fresh acceptance verification until the compiler check passes. Classify the failure and repair within the existing round budget.

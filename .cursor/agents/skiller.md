@@ -74,8 +74,9 @@ Write canonical skills against the portable Agent Skills core. Treat client-spec
 
 ### When asked to audit an existing skill or agent
 
-1. For a skill: load `skill-builder`, follow the Audit path in Step 4.
-2. For an agent: load `agent-builder`, use its validation step to find gaps, then fix them.
+1. For a skill, use `skill-builder` to review scope, sources, structure and validation.
+2. For an agent, use `agent-builder` to review its role, available tools and verification workflow.
+3. Report findings with evidence and proposed corrections. Edit canonical sources only when an update is requested.
 
 ## Constraints
 

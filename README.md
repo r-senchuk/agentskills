@@ -2,7 +2,7 @@
 
 A personal library for agent skills and specialist briefings. Canonical skills live in `.agents/skills/<name>/SKILL.md`; `.github/skills` and `skills` remain compatibility aliases. Canonical agent briefings live in `.github/agents/`.
 
-Codex is the primary client for this personal library. OpenCode and Cursor are supported secondary clients. The portable skill format keeps compatibility with other Agent Skills clients where their capabilities allow it.
+Codex is the primary client for this personal library. OpenCode and Cursor are supported secondary clients. Antigravity can discover the portable workspace skills directly. See [client support](docs/client-support.md) for the read-only Codex verifier and the separate supervised `agy` qualification path.
 
 For a fresh checkout, create a virtual environment and install the pinned local maintenance dependency as described in [maintenance](docs/maintenance.md) before using the CLI.
 
